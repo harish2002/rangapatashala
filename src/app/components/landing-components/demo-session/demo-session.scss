@@ -1,0 +1,211 @@
+.option-card {
+  background: var(--surface-section);
+  color: var(--text-color);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+}
+
+.option-card.active {
+  box-shadow: 0 0 0 2px var(--primary-color) inset;
+}
+
+.chip {
+  background: var(--surface-card);
+  color: var(--text-color);
+  border: 1px solid var(--surface-border);
+  border-radius: 6px;
+  padding: .25rem .5rem;
+  cursor: pointer;
+}
+
+.form-card {
+  background: var(--surface-section);
+  color: var(--text-color);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.chip.active {
+  outline: 2px solid var(--primary-color);
+  background: var(--surface-hover);
+  color: var(--text-color);
+}
+
+.field-error {
+  color: #f87171;
+  font-size: .875rem;
+  margin-top: .25rem;
+}
+
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+.p-select.ng-invalid.ng-touched .p-inputtext {
+  border-color: #f87171 !important;
+}
+
+/* Ensure inputs follow theme variables (works for both light/dark) */
+.form-card :where(.p-inputtext, textarea) {
+  background: var(--surface-card) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--surface-border) !important;
+}
+
+.form-card :where(.p-inputtext, textarea)::placeholder {
+  color: var(--text-color-secondary) !important;
+}
+
+.form-card .p-select {
+  background: var(--surface-card) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--surface-border) !important;
+  border-radius: 6px;
+}
+
+:host ::ng-deep {
+  .p-datepicker, .p-select {
+    width: 100%;
+  }
+
+  /* Style the date input field */
+  .p-datepicker .p-inputtext {
+    width: 100%;
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--surface-border) !important;
+  }
+
+  /* Style the calendar trigger button */
+  .p-datepicker-trigger {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color-text) !important;
+    
+    &:hover {
+      background-color: var(--primary-600) !important;
+      border-color: var(--primary-600) !important;
+    }
+  }
+
+  /* Style the calendar popup panel */
+  .p-datepicker-panel, 
+  .p-select-panel {
+    background-color: var(--surface-overlay) !important;
+    border: 1px solid var(--surface-border) !important;
+    color: var(--text-color) !important;
+  }
+
+  .p-datepicker-header {
+    background-color: var(--surface-section) !important;
+    color: var(--text-color) !important;
+    border-bottom: 1px solid var(--surface-border) !important;
+  }
+
+  .p-datepicker-title, 
+  .p-datepicker-prev, 
+  .p-datepicker-next {
+    color: var(--text-color) !important;
+  }
+  
+  /* Style month and year selector buttons */
+  .p-datepicker-title button {
+    color: var(--text-color) !important;
+    background-color: transparent !important;
+    border: 1px solid var(--surface-border) !important;
+    
+    &:hover {
+      background-color: var(--surface-hover) !important;
+    }
+  }
+  
+  /* Style the month/year selection panels */
+  .p-datepicker-select-month,
+  .p-datepicker-select-year {
+    background-color: var(--surface-overlay) !important;
+    color: var(--text-color) !important;
+  }
+  
+  /* Style the month/year option buttons */
+  .p-ripple.p-datepicker-select-month,
+  .p-ripple.p-datepicker-select-year {
+    color: var(--text-color) !important;
+    
+    &:hover, &:focus {
+      background-color: var(--surface-hover) !important;
+    }
+  }
+  
+  /* Style for month/year selector panels */
+  .p-datepicker-month-picker, 
+  .p-datepicker-year-picker {
+    background-color: var(--surface-overlay) !important;
+    border: 1px solid var(--surface-border) !important;
+    border-radius: 6px;
+  }
+  
+  /* Style for month/year options */
+  .p-datepicker-month-picker .p-datepicker-month,
+  .p-datepicker-year-picker .p-datepicker-year {
+    color: var(--text-color) !important;
+    padding: 0.5rem;
+    border-radius: 6px;
+    
+    &:hover {
+      background-color: var(--surface-hover) !important;
+    }
+    
+    &.p-highlight {
+      background-color: var(--primary-color) !important;
+      color: var(--primary-color-text) !important;
+    }
+  }
+
+  .p-datepicker-calendar-container .p-datepicker-calendar th {
+    color: var(--text-color-secondary) !important;
+  }
+
+  .p-datepicker-calendar-container .p-datepicker-calendar td span:not(.p-disabled) {
+    color: var(--text-color) !important;
+  }
+
+  .p-datepicker-calendar-container .p-datepicker-calendar td span:not(.p-disabled):hover {
+    background-color: var(--surface-hover) !important;
+  }
+  
+  /* Style selected date */
+  .p-datepicker-calendar-container .p-datepicker-calendar td.p-datepicker-today > span {
+    background-color: var(--surface-hover) !important;
+    border-color: transparent !important;
+  }
+  
+  /* Target specific month and year selector buttons from PrimeNG */
+  button[class*="p-datepicker-select-month"],
+  button[class*="p-datepicker-select-year"] {
+    color: var(--text-color) !important;
+    background-color: transparent !important;
+    border: 1px solid var(--surface-border) !important;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin: 0 0.25rem;
+    
+    &:hover {
+      background-color: var(--surface-hover) !important;
+    }
+  }
+  
+  .p-datepicker-calendar-container .p-datepicker-calendar td.p-highlight > span {
+    background-color: var(--primary-color) !important;
+    color: var(--primary-color-text) !important;
+  }
+
+  .p-select-item {
+    color: var(--text-color) !important;
+  }
+
+  .p-select-item:hover {
+    background-color: var(--surface-hover) !important;
+  }
+}
+

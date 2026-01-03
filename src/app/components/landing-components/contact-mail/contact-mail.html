@@ -1,0 +1,31 @@
+<div class="contact-section px-4 py-8 md:px-6 lg:px-8">
+    <div class="text-center">
+        <div class="primary-text font-bold mb-3">GET IN TOUCH</div>
+        <div class="font-bold text-5xl mb-3">Contact Us</div>
+        <div class="secondary-text text-2xl mb-5">Have questions or ready to enroll? Contact us today to start your
+            creative journey.</div>
+        <form class="flex justify-content-center gap-2" (ngSubmit)="onSubmit()" #emailForm="ngForm">
+            <input 
+                type="email" 
+                pInputText 
+                placeholder="Enter your email" 
+                [(ngModel)]="email"
+                name="email"
+                #emailInput="ngModel"
+                required
+                email
+                class="email-input">
+            <button 
+                type="submit" 
+                pButton 
+                pRipple 
+                label="Submit"
+                [disabled]="!emailForm.valid || isSubmitting"
+                [loading]="isSubmitting">
+            </button>
+        </form>
+        <div class="mt-2" *ngIf="emailInput.invalid && emailInput.touched">
+            <small class="error-text">Please enter a valid email address</small>
+        </div>
+    </div>
+</div>

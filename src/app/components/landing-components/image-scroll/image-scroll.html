@@ -1,0 +1,14 @@
+<section class="image-scroll-section">
+    <div class="scroll-container">
+        <!-- First set of images -->
+        <div class="scroll-track">
+            <div class="scroll-item" *ngFor="let image of images">
+                <img [src]="image.src" [alt]="image.alt" loading="lazy">
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="scroll-item" *ngFor="let image of images">
+                <img [src]="image.src" [alt]="image.alt" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>

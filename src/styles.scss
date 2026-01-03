@@ -1,0 +1,412 @@
+/*
+==============================================
+Rangapatashala - Global Theme Definitions
+==============================================
+*/
+
+/*
+ * 1. Light Theme (Default)
+ * ------------------------------------------
+ */
+@import "primeicons/primeicons.css";
+
+:root {
+  --header-height: 90px;
+  --primary-color: #86A819;
+  /* Darker Lime Green for better contrast */
+  --primary-color-text: #FFFFFF;
+
+  --surface-ground: #F8F9FA;
+  /* Off-White Background */
+  --surface-section: #FFFFFF;
+  /* White for cards/headers */
+  --surface-card: #FFFFFF;
+  --surface-overlay: #FFFFFF;
+  --surface-border: #DEE2E6;
+  --surface-hover: #E9ECEF;
+
+  --text-color: #212529;
+  /* Near Black */
+  --text-color-secondary: #6C757D;
+  /* Gray */
+
+  --font-family: 'Poppins', 'Helvetica Neue', sans-serif;
+  --p-menubar-color: var(--text-color) !important;
+  --p-inputtext-background: #F8F9FA;
+}
+
+/*
+ * 2. Dark Theme
+ * ------------------------------------------
+ */
+body.dark-theme {
+  --primary-color: #A4C639;
+  /* Lime Green */
+  --primary-color-text: #1C2331;
+
+  --surface-ground: #1C2331;
+  /* Dark Blue-Gray Background */
+  --surface-section: #232d3f;
+  /* Slightly lighter for sections */
+  --surface-card: #283142;
+  /* Card background */
+  --surface-overlay: #283142;
+  --surface-border: #3d4a5c;
+  --surface-hover: #334155;
+
+  --text-color: #F5F5F5;
+  /* Off-White */
+  --text-color-secondary: rgba(245, 245, 245, 0.7);
+  --p-menubar-color: var(--text-color) !important;
+  --p-inputtext-background: #1e2a3a;
+  /* Darker input background */
+}
+
+/*
+ * 3. Global Styles & Custom Classes
+ * ------------------------------------------
+ */
+body {
+  background-color: var(--surface-ground);
+  color: var(--text-color);
+  font-family: var(--font-family, 'Poppins', sans-serif);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+  padding-top: var(--header-height);
+}
+
+/* Admin routes should NOT have header padding */
+main.admin-route {
+  padding-top: 0 !important;
+}
+
+/* Admin pages should not have header padding */
+.admin-layout main,
+.admin-layout .admin-main {
+  padding-top: 0 !important;
+}
+
+.admin-layout {
+  --header-height: 0px;
+}
+
+.hero-section {
+  background-color: var(--surface-section);
+}
+
+.primary-text {
+  color: var(--primary-color);
+}
+
+.secondary-text {
+  color: var(--text-color-secondary);
+}
+
+/*
+ * 4. Global Animation Utilities
+ * ------------------------------------------
+ */
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-down {
+  animation: fadeDown 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-left {
+  animation: fadeLeft 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-right {
+  animation: fadeRight 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Stagger Delays */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-600 {
+  animation-delay: 0.6s;
+}
+
+.delay-700 {
+  animation-delay: 0.7s;
+}
+
+.delay-800 {
+  animation-delay: 0.8s;
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 0 30px rgba(134, 168, 25, 0.3);
+  }
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #7ed957 50%, var(--primary-color) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* Section Title Styling */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), #7ed957);
+    border-radius: 2px;
+  }
+
+  &.center::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-color-secondary);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+body:not(.dark-theme) .glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}

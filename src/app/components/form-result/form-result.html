@@ -1,0 +1,53 @@
+<div class="form-result-container" [style.background-color]="'var(--surface-section)'" [style.color]="'var(--text-color)'">
+  <div class="result-content">
+    <!-- Success State -->
+    <div *ngIf="success" class="success-state">
+      <div class="icon-container success-icon">
+        <i class="pi pi-check-circle"></i>
+      </div>
+      
+      <h1 class="result-title">{{ title }}</h1>
+      <p class="result-message">{{ message }}</p>
+      
+      <div class="action-buttons">
+        <button 
+          pButton 
+          label="Back to Home" 
+          class="p-button-raised home-button"
+          (click)="goToHome()">
+        </button>
+        <button 
+          pButton 
+          label="Browse Courses" 
+          class="p-button-outlined courses-button"
+          (click)="goToCourses()">
+        </button>
+      </div>
+    </div>
+
+    <!-- Failure State -->
+    <div *ngIf="!success" class="failure-state">
+      <div class="icon-container error-icon">
+        <i class="pi pi-exclamation-triangle"></i>
+      </div>
+      
+      <h1 class="result-title">{{ title }}</h1>
+      <p class="result-message">{{ message }}</p>
+      
+      <div class="action-buttons">
+        <button 
+          pButton 
+          label="Contact Us" 
+          class="p-button-raised contact-button"
+          (click)="goToContact()">
+        </button>
+        <button 
+          pButton 
+          label="Try Again" 
+          class="p-button-outlined retry-button"
+          (click)="tryAgain()">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

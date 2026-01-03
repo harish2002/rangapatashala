@@ -1,0 +1,135 @@
+<div class="admin-courses">
+    <p-toast></p-toast>
+    <p-confirmDialog></p-confirmDialog>
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">Courses</h1>
+            <p class="page-subtitle">Manage your course catalog</p>
+        </div>
+        <button pButton label="Add Course" icon="pi pi-plus" class="add-btn" (click)="openNewCourse()"></button>
+    </div>
+
+    <!-- Courses Table -->
+    <div class="table-card">
+        <p-table [value]="courses" [loading]="loading" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} courses" [rowHover]="true"
+            styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 25%">Course Name</th>
+                    <th style="width: 15%">Teacher</th>
+                    <th style="width: 10%">Cost</th>
+                    <th style="width: 10%">Enrolled</th>
+                    <th style="width: 10%">Rating</th>
+                    <th style="width: 10%">Featured</th>
+                    <th style="width: 20%">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-course>
+                <tr>
+                    <td>
+                        <div class="course-name-cell">
+                            <span class="course-name">{{ course.name }}</span>
+                            <span class="course-duration">{{ course.duration }}</span>
+                        </div>
+                    </td>
+                    <td>{{ course.teacher }}</td>
+                    <td>{{ course.cost }}</td>
+                    <td>{{ course.no_of_enrolled }}</td>
+                    <td>
+                        <div class="rating-cell">
+                            <i class="pi pi-star-fill rating-star"></i>
+                            {{ course.ratings || 0 }}
+                        </div>
+                    </td>
+                    <td>
+                        <p-tag [value]="course.land_page ? 'Yes' : 'No'"
+                            [severity]="course.land_page ? 'success' : 'secondary'"></p-tag>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button pButton icon="pi pi-pencil" class="p-button-text p-button-rounded edit-btn"
+                                (click)="editCourse(course)" pTooltip="Edit"></button>
+                            <button pButton icon="pi pi-trash" class="p-button-text p-button-rounded p-button-danger"
+                                (click)="deleteCourse(course)" pTooltip="Delete"></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        <i class="pi pi-inbox"></i>
+                        <p>No courses found. Click "Add Course" to create one.</p>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <!-- Course Dialog -->
+    <p-dialog [(visible)]="courseDialog" [header]="isEditing ? 'Edit Course' : 'New Course'" [modal]="true"
+        [style]="{ width: '600px' }" styleClass="course-dialog">
+        <div class="dialog-content">
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label for="name">Course Name *</label>
+                    <input pInputText id="name" [(ngModel)]="selectedCourse.name" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="teacher">Teacher *</label>
+                    <input pInputText id="teacher" [(ngModel)]="selectedCourse.teacher" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="cost">Cost *</label>
+                    <input pInputText id="cost" [(ngModel)]="selectedCourse.cost" placeholder="e.g., ₹1000/month"
+                        required />
+                </div>
+
+                <div class="form-field">
+                    <label for="duration">Duration *</label>
+                    <input pInputText id="duration" [(ngModel)]="selectedCourse.duration"
+                        placeholder="e.g., 3 months" />
+                </div>
+
+                <div class="form-field">
+                    <label for="batchSize">Batch Size</label>
+                    <p-inputNumber id="batchSize" [(ngModel)]="selectedCourse.batch_size" [min]="1"
+                        [max]="100"></p-inputNumber>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="description">Description</label>
+                    <textarea pInputTextarea id="description" [(ngModel)]="selectedCourse.description"
+                        rows="3"></textarea>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="features">Features (comma-separated)</label>
+                    <input pInputText id="features" [(ngModel)]="selectedCourse.features"
+                        placeholder="Live classes, Study materials, Doubt clearing" />
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="imageUrl">Image URL</label>
+                    <input pInputText id="imageUrl" [(ngModel)]="selectedCourse.imageUrl" placeholder="https://..." />
+                </div>
+
+                <div class="form-field">
+                    <p-checkbox [(ngModel)]="selectedCourse.land_page" [binary]="true"
+                        label="Show on Landing Page"></p-checkbox>
+                </div>
+            </div>
+        </div>
+
+        <ng-template pTemplate="footer">
+            <button pButton label="Cancel" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+            <button pButton label="Save" icon="pi pi-check" class="save-btn" (click)="saveCourse()"
+                [disabled]="!selectedCourse.name || !selectedCourse.teacher"></button>
+        </ng-template>
+    </p-dialog>
+</div>

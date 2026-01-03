@@ -1,0 +1,12 @@
+<div [ngClass]="{'loader-container': true, 'fullscreen': fullScreen}">
+  <div class="loader-content">
+    <div class="spinner-wrapper" *ngIf="showSpinner">
+      <div class="spinner">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+      </div>
+    </div>
+    <div class="loader-message" *ngIf="message">{{ message }}</div>
+  </div>
+</div>

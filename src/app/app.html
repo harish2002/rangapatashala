@@ -1,0 +1,28 @@
+<div class="flex flex-column min-h-screen">
+    <!-- Progress bar for page transitions -->
+    <app-progress-bar></app-progress-bar>
+
+    <!-- Hide header on admin routes -->
+    @if (!isAdminRoute) {
+    <app-menu-bar></app-menu-bar>
+    }
+
+    <main class="flex-grow-1 position-relative" [class.admin-route]="isAdminRoute">
+        <div [@routeAnimations]="prepareRoute(outlet)" class="router-container">
+            <router-outlet #outlet="outlet"></router-outlet>
+        </div>
+    </main>
+
+    <!-- Hide footer on admin routes -->
+    @if (!isAdminRoute) {
+    <app-footer></app-footer>
+    }
+
+    <!-- WhatsApp floating button - only on non-admin pages -->
+    @if (!isAdminRoute) {
+    <app-whatsapp-button></app-whatsapp-button>
+    }
+
+    <!-- Fullscreen loader -->
+    <app-loader *ngIf="loading" [fullScreen]="true" [message]="loadingMessage"></app-loader>
+</div>

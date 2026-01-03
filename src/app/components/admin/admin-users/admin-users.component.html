@@ -1,0 +1,248 @@
+<div class="admin-users">
+    <!-- Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">User Management</h1>
+            <p class="page-subtitle">Create, view, and manage student accounts</p>
+        </div>
+        <button pButton label="+ Add New User" icon="pi pi-user-plus" (click)="openCreateDialog()"></button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-section">
+        <div class="search-wrapper">
+            <i class="pi pi-search"></i>
+            <input type="text" pInputText [(ngModel)]="searchQuery" (input)="filterUsers()"
+                placeholder="Search by name, email or phone..." />
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="users-table-container">
+        <p-table [value]="filteredUsers" [loading]="loading" styleClass="p-datatable-striped" [paginator]="true"
+            [rows]="10" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} users">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Courses</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-user>
+                <tr>
+                    <td>
+                        <div class="user-name-cell">
+                            <div class="avatar">{{ user.name.charAt(0) }}</div>
+                            <span>{{ user.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone }}</td>
+                    <td>
+                        <p-tag [value]="user.role | titlecase" [severity]="getRoleSeverity(user.role)"></p-tag>
+                    </td>
+                    <td>
+                        <span *ngIf="user.enrolledCourses.length > 0">
+                            {{ user.enrolledCourses.join(', ') }}
+                        </span>
+                        <span *ngIf="user.enrolledCourses.length === 0" class="text-muted">None</span>
+                    </td>
+                    <td>
+                        <p-tag [value]="user.status | titlecase" [severity]="getStatusSeverity(user.status)"></p-tag>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button pButton icon="pi pi-eye" class="p-button-rounded p-button-text p-button-info"
+                                pTooltip="View Dashboard" (click)="viewStudent(user)"></button>
+                            <button pButton icon="pi pi-calendar"
+                                class="p-button-rounded p-button-text p-button-warning" pTooltip="Manage Timetable"
+                                (click)="openTimetableDialog(user)"></button>
+                            <button pButton icon="pi pi-bell" class="p-button-rounded p-button-text p-button-success"
+                                pTooltip="Send Notification" (click)="openNotificationDialog(user)"></button>
+                            <button pButton icon="pi pi-ban" class="p-button-rounded p-button-text p-button-danger"
+                                pTooltip="Toggle Status" (click)="toggleUserStatus(user)"></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" class="text-center p-4">
+                        <i class="pi pi-users" style="font-size: 2rem; opacity: 0.3;"></i>
+                        <p>No users found</p>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <!-- Create User Dialog -->
+    <p-dialog header="Create New User" [(visible)]="showCreateDialog" [modal]="true" [style]="{width: '450px'}">
+        <div class="dialog-form">
+            <div class="form-field">
+                <label>Full Name *</label>
+                <input type="text" pInputText [(ngModel)]="newUser.name" placeholder="Enter full name" />
+            </div>
+            <div class="form-field">
+                <label>Email *</label>
+                <input type="email" pInputText [(ngModel)]="newUser.email" placeholder="Enter email address" />
+            </div>
+            <div class="form-field">
+                <label>Phone</label>
+                <input type="tel" pInputText [(ngModel)]="newUser.phone" placeholder="Enter phone number" />
+            </div>
+            <div class="form-field">
+                <label>Password *</label>
+                <input type="text" pInputText [(ngModel)]="newUser.password" placeholder="Create password" />
+            </div>
+            <div class="form-field">
+                <label>Role</label>
+                <p-select [options]="roleOptions" [(ngModel)]="newUser.role" placeholder="Select role"
+                    styleClass="w-full"></p-select>
+            </div>
+        </div>
+        <ng-template pTemplate="footer">
+            <button pButton label="Cancel" class="p-button-text" (click)="showCreateDialog = false"></button>
+            <button pButton label="Create User" icon="pi pi-check" (click)="createUser()"></button>
+        </ng-template>
+    </p-dialog>
+
+    <!-- View Student Dashboard Dialog -->
+    <p-dialog header="Student Dashboard" [(visible)]="showViewDialog" [modal]="true" [style]="{width: '700px'}">
+        <div class="student-dashboard-view" *ngIf="selectedUser">
+            <div class="student-header">
+                <div class="student-avatar">{{ selectedUser.name.charAt(0) }}</div>
+                <div class="student-info">
+                    <h3>{{ selectedUser.name }}</h3>
+                    <p>{{ selectedUser.email }}</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="pi pi-fire"></i>
+                    <div class="stat-value">{{ studentDashboard.streak }}</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <i class="pi pi-star"></i>
+                    <div class="stat-value">{{ studentDashboard.points }}</div>
+                    <div class="stat-label">Points</div>
+                </div>
+                <div class="stat-card">
+                    <i class="pi pi-book"></i>
+                    <div class="stat-value">{{ selectedUser.enrolledCourses.length }}</div>
+                    <div class="stat-label">Courses</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h4>Course Progress</h4>
+                <div class="course-progress-list">
+                    <div class="course-progress-item" *ngFor="let course of studentDashboard.coursesProgress">
+                        <span class="course-name">{{ course.name }}</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width.%]="course.progress"></div>
+                        </div>
+                        <span class="progress-value">{{ course.progress }}%</span>
+                    </div>
+                    <p *ngIf="studentDashboard.coursesProgress.length === 0" class="text-muted">No courses enrolled</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h4>Recent Activity</h4>
+                <ul class="activity-list">
+                    <li *ngFor="let activity of studentDashboard.recentActivity">
+                        <span>{{ activity.action }}</span>
+                        <span class="activity-date">{{ activity.date }}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section" *ngIf="studentDashboard.notifications.length > 0">
+                <h4>Sent Notifications</h4>
+                <div class="notification-list">
+                    <div class="notification-item" *ngFor="let notif of studentDashboard.notifications">
+                        <strong>{{ notif.title }}</strong>
+                        <p>{{ notif.message }}</p>
+                        <small>{{ notif.date | date:'short' }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template pTemplate="footer">
+            <button pButton label="Close" class="p-button-text" (click)="showViewDialog = false"></button>
+        </ng-template>
+    </p-dialog>
+
+    <!-- Send Notification Dialog -->
+    <p-dialog header="Send Notification" [(visible)]="showNotificationDialog" [modal]="true" [style]="{width: '450px'}">
+        <div class="dialog-form" *ngIf="selectedUser">
+            <p class="notification-target">Sending to: <strong>{{ selectedUser.name }}</strong></p>
+            <div class="form-field">
+                <label>Title *</label>
+                <input type="text" pInputText [(ngModel)]="notification.title" placeholder="Notification title" />
+            </div>
+            <div class="form-field">
+                <label>Message *</label>
+                <textarea pTextarea [(ngModel)]="notification.message" rows="4"
+                    placeholder="Enter message..."></textarea>
+            </div>
+            <div class="form-field">
+                <label>Type</label>
+                <p-select [options]="notificationTypes" [(ngModel)]="notification.type" styleClass="w-full"></p-select>
+            </div>
+        </div>
+        <ng-template pTemplate="footer">
+            <button pButton label="Cancel" class="p-button-text" (click)="showNotificationDialog = false"></button>
+            <button pButton label="Send" icon="pi pi-send" (click)="sendNotification()"></button>
+        </ng-template>
+    </p-dialog>
+
+    <!-- Timetable Dialog -->
+    <p-dialog header="Manage Timetable" [(visible)]="showTimetableDialog" [modal]="true" [style]="{width: '500px'}">
+        <div class="dialog-form" *ngIf="selectedUser">
+            <p class="timetable-target">Timetable for: <strong>{{ selectedUser.name }}</strong></p>
+            <div class="timetable-grid">
+                <div class="form-field">
+                    <label>Monday</label>
+                    <input type="text" pInputText [(ngModel)]="timetable.monday" placeholder="e.g., Physics 10:00 AM" />
+                </div>
+                <div class="form-field">
+                    <label>Tuesday</label>
+                    <input type="text" pInputText [(ngModel)]="timetable.tuesday"
+                        placeholder="e.g., Chemistry 2:00 PM" />
+                </div>
+                <div class="form-field">
+                    <label>Wednesday</label>
+                    <input type="text" pInputText [(ngModel)]="timetable.wednesday"
+                        placeholder="e.g., Biology 11:00 AM" />
+                </div>
+                <div class="form-field">
+                    <label>Thursday</label>
+                    <input type="text" pInputText [(ngModel)]="timetable.thursday" placeholder="e.g., Maths 3:00 PM" />
+                </div>
+                <div class="form-field">
+                    <label>Friday</label>
+                    <input type="text" pInputText [(ngModel)]="timetable.friday"
+                        placeholder="e.g., Test Prep 4:00 PM" />
+                </div>
+                <div class="form-field">
+                    <label>Saturday</label>
+                    <input type="text" pInputText [(ngModel)]="timetable.saturday"
+                        placeholder="e.g., Doubt Session 10:00 AM" />
+                </div>
+            </div>
+        </div>
+        <ng-template pTemplate="footer">
+            <button pButton label="Cancel" class="p-button-text" (click)="showTimetableDialog = false"></button>
+            <button pButton label="Save Timetable" icon="pi pi-save" (click)="saveTimetable()"></button>
+        </ng-template>
+    </p-dialog>
+</div>

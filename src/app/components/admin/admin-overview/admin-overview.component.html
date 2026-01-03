@@ -1,0 +1,96 @@
+<div class="admin-overview">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Welcome back! Here's what's happening today.</p>
+        </div>
+        <div class="header-actions">
+            <span class="current-date">{{ currentDate }}</span>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+        <div class="stat-card" [style.--stat-color]="stat.color">
+            <div class="stat-icon-wrapper">
+                <i class="pi {{ stat.icon }} stat-icon"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-value">{{ stat.value | number }}</span>
+                <span class="stat-label">{{ stat.label }}</span>
+            </div>
+            @if (stat.trend) {
+            <div class="stat-trend" [class.up]="stat.trendUp" [class.down]="!stat.trendUp">
+                <i class="pi" [class.pi-arrow-up]="stat.trendUp" [class.pi-arrow-down]="!stat.trendUp"></i>
+                {{ stat.trend }}
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="overview-grid">
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2 class="section-title">Performance Overview</h2>
+                <select class="period-select">
+                    <option>Last 6 months</option>
+                    <option>Last 30 days</option>
+                    <option>Last 7 days</option>
+                </select>
+            </div>
+            <div class="chart-wrapper">
+                <p-chart type="line" [data]="chartData" [options]="chartOptions" height="300px"></p-chart>
+            </div>
+        </section>
+
+        <!-- Recent Submissions -->
+        <section class="submissions-section">
+            <div class="section-header">
+                <h2 class="section-title">Recent Submissions</h2>
+                <a routerLink="/admin/submissions" class="view-all">View All</a>
+            </div>
+            <div class="submissions-list">
+                @for (submission of recentSubmissions; track submission.id) {
+                <div class="submission-item">
+                    <div class="submission-avatar">
+                        {{ submission.name.charAt(0).toUpperCase() }}
+                    </div>
+                    <div class="submission-info">
+                        <span class="submission-name">{{ submission.name }}</span>
+                        <span class="submission-email">{{ submission.email }}</span>
+                    </div>
+                    <div class="submission-meta">
+                        <span class="submission-type" [class.demo]="submission.type === 'demo'"
+                            [class.enroll]="submission.type === 'enrollment'">
+                            {{ submission.type === 'demo' ? 'Demo' : 'Enroll' }}
+                        </span>
+                        <span class="submission-date">{{ submission.date }}</span>
+                    </div>
+                </div>
+                } @empty {
+                <div class="empty-state">
+                    <i class="pi pi-inbox"></i>
+                    <p>No submissions yet</p>
+                </div>
+                }
+            </div>
+        </section>
+    </div>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <h2 class="section-title">Quick Actions</h2>
+        <div class="actions-row">
+            <button pButton label="Add Course" icon="pi pi-plus" routerLink="/admin/courses"
+                class="action-btn primary"></button>
+            <button pButton label="View Submissions" icon="pi pi-file" routerLink="/admin/submissions"
+                class="action-btn secondary"></button>
+            <button pButton label="Manage Testimonials" icon="pi pi-star" routerLink="/admin/testimonials"
+                class="action-btn secondary"></button>
+        </div>
+    </section>
+</div>

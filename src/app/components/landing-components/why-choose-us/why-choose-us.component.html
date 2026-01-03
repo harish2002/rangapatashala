@@ -1,0 +1,26 @@
+<section class="why-section px-4 md:px-6 lg:px-8 py-6">
+    <div class="section-header text-center mb-6 animate-fade-up">
+        <span class="section-badge">✨ Why Us</span>
+        <h2 class="section-title center gradient-text">Why Choose Rangapatashala?</h2>
+        <p class="section-subtitle">
+            We specialize in academic excellence for competitive exams and board preparations.
+            Quality education with proven results at affordable prices.
+        </p>
+    </div>
+
+    <div class="grid reasons-grid">
+        <div *ngFor="let reason of reasons; let i = index" class="col-12 md:col-6 lg:col-3 p-3">
+            <div class="reason-card hover-lift animate-fade-up" [class]="'delay-' + ((i + 1) * 100)"
+                [ngClass]="{'highlighted': reason.highlighted}">
+                <div class="card-content">
+                    <div class="icon-wrapper animate-float">
+                        <i class="pi {{ reason.icon }}"></i>
+                    </div>
+                    <h3 class="reason-title">{{ reason.title }}</h3>
+                    <p class="reason-description">{{ reason.description }}</p>
+                </div>
+                <div class="card-shine"></div>
+            </div>
+        </div>
+    </div>
+</section>

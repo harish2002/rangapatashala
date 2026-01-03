@@ -1,0 +1,245 @@
+:host ::ng-deep {
+  .p-card {
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    color: var(--text-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .p-card .p-card-body {
+    padding: 2rem;
+  }
+
+  .p-card .p-card-header {
+    text-align: center;
+    padding: 1.5rem 2rem 0;
+  }
+
+  .p-card .p-card-footer {
+    padding: 0 2rem 2rem;
+    text-align: center;
+  }
+
+  .p-inputtext, .p-dropdown, .p-textarea, .p-select {
+    background: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--surface-border) !important;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: var(--text-color-secondary) !important;
+    }
+
+    &:focus {
+      border-color: var(--primary-color) !important;
+      box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2) !important;
+      outline: none !important;
+    }
+
+    &:hover:not(:focus) {
+      border-color: var(--primary-color) !important;
+      opacity: 0.8;
+    }
+  }
+
+  // Fix for PrimeNG select component
+  .p-select {
+    .p-select-label {
+      background: transparent !important;
+      color: var(--text-color) !important;
+      
+      &.p-placeholder {
+        color: var(--text-color-secondary) !important;
+      }
+    }
+
+    &:not(.p-disabled):hover {
+      border-color: var(--primary-color) !important;
+    }
+
+    &:not(.p-disabled).p-focus {
+      border-color: var(--primary-color) !important;
+      box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2) !important;
+    }
+  }
+
+  // Textarea specific styling
+  .p-textarea {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+  }
+
+  .p-button {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.3);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2);
+    }
+  }
+
+  .p-button.p-button-outlined {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+
+  // Form field labels
+  label {
+    color: var(--text-color);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  // Field styling
+  .field {
+    margin-bottom: 1.5rem;
+  }
+
+  // Checkbox styling
+  .p-checkbox {
+    .p-checkbox-box {
+      background: var(--surface-card) !important;
+      border: 1px solid var(--surface-border) !important;
+      border-radius: 4px;
+
+      &:hover {
+        border-color: var(--primary-color) !important;
+      }
+
+      &.p-highlight {
+        background: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+      }
+    }
+  }
+
+  .field-checkbox label {
+    color: var(--text-color);
+    margin-left: 0.5rem;
+  }
+}
+
+.contact-page {
+  background: var(--surface-ground);
+  color: var(--text-color);
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+// Contact info section styling
+.contact-info-section {
+  background: var(--surface-card);
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+// Office info styling
+.office-info {
+  margin-bottom: 1.5rem;
+
+  h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  .address {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+  }
+
+  .office-hours {
+    font-size: 0.98rem;
+    color: var(--text-color-secondary);
+  }
+}
+
+// Quick support styling
+.quick-support {
+  h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+}
+
+.quick-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    background: var(--surface-section);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: var(--primary-color);
+      color: var(--primary-color-text);
+    }
+  }
+}
+
+// Error message styling
+.error {
+  color: #ff6b6b;
+  font-size: 0.95rem;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .contact-page {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-page {
+    padding: 0 16px;
+  }
+
+  .contact-page h1 {
+    font-size: 2rem;
+  }
+
+  .contact-page p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-info-section {
+    padding: 16px;
+  }
+}

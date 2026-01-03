@@ -1,0 +1,176 @@
+.contact-section {
+	background: linear-gradient(135deg, var(--primary-color) 0%, #5a7a10 50%, #3d5a0a 100%);
+	color: white;
+	padding: 5rem 1rem;
+	position: relative;
+	overflow: hidden;
+
+	@media (min-width: 768px) {
+		padding: 6rem 2rem;
+	}
+
+	&::before {
+		content: '';
+		position: absolute;
+		top: -50%;
+		right: -20%;
+		width: 500px;
+		height: 500px;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+		pointer-events: none;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: -30%;
+		left: -10%;
+		width: 400px;
+		height: 400px;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+		pointer-events: none;
+	}
+}
+
+.text-center {
+	position: relative;
+	z-index: 1;
+}
+
+.primary-text {
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 0.9rem !important;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.font-bold.text-5xl {
+	color: white !important;
+	font-size: 2.25rem !important;
+	line-height: 1.2;
+
+	@media (min-width: 768px) {
+		font-size: 3rem !important;
+	}
+}
+
+.secondary-text {
+	color: rgba(255, 255, 255, 0.85) !important;
+	font-size: 1.15rem !important;
+	line-height: 1.7;
+	max-width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Email input and submit button container */
+.flex.justify-content-center.gap-2 {
+	max-width: 550px;
+	margin: 0 auto;
+	flex-wrap: wrap;
+	gap: 1rem !important;
+}
+
+/* Style the email input field */
+:host ::ng-deep {
+	.p-inputtext {
+		background: rgba(255, 255, 255, 0.15) !important;
+		backdrop-filter: blur(10px);
+		color: white !important;
+		border: 1px solid rgba(255, 255, 255, 0.25) !important;
+		border-radius: 50px;
+		padding: 1rem 1.5rem;
+		font-size: 1rem;
+		transition: all 0.3s ease;
+		min-width: 300px;
+		flex: 1;
+
+		&::placeholder {
+			color: rgba(255, 255, 255, 0.7) !important;
+		}
+
+		&:focus {
+			background: rgba(255, 255, 255, 0.2) !important;
+			border-color: rgba(255, 255, 255, 0.5) !important;
+			box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15) !important;
+			outline: none !important;
+		}
+
+		&:hover:not(:focus) {
+			border-color: rgba(255, 255, 255, 0.4) !important;
+		}
+
+		&.ng-invalid.ng-touched {
+			border-color: #fca5a5 !important;
+		}
+	}
+
+	/* Style the submit button */
+	.p-button {
+		background: white !important;
+		border: none !important;
+		color: var(--primary-color) !important;
+		border-radius: 50px;
+		padding: 1rem 2.5rem;
+		font-size: 1rem;
+		font-weight: 700;
+		transition: all 0.3s ease;
+		min-width: 140px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+		&:hover {
+			background: #f0f0f0 !important;
+			transform: translateY(-3px);
+			box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+		}
+
+		&:active {
+			transform: translateY(-1px);
+		}
+
+		&:focus {
+			box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3) !important;
+		}
+	}
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+	.flex.justify-content-center.gap-2 {
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	:host ::ng-deep {
+		.p-inputtext {
+			width: 100%;
+			min-width: unset;
+			max-width: 400px;
+		}
+
+		.p-button {
+			width: 100%;
+			max-width: 400px;
+			min-width: unset;
+		}
+	}
+}
+
+/* Error text styling */
+.error-text {
+	color: #fca5a5;
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+
+/* Success/loading states */
+.success-message {
+	color: #86efac;
+	font-size: 0.9rem;
+	font-weight: 500;
+	margin-top: 0.5rem;
+}

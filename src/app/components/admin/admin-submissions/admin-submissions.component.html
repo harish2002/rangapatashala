@@ -1,0 +1,93 @@
+<div class="admin-submissions">
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">Form Submissions</h1>
+            <p class="page-subtitle">View and manage demo and enrollment requests</p>
+        </div>
+        <button pButton label="Export CSV" icon="pi pi-download" class="export-btn" (click)="exportToCSV()"></button>
+    </div>
+
+    <div class="table-card">
+        <p-table [value]="submissions" [loading]="loading" [paginator]="true" [rows]="10" [rowHover]="true"
+            styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Type</th>
+                    <th>Student</th>
+                    <th>Parent</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-submission>
+                <tr>
+                    <td>
+                        <p-tag [value]="submission.type === 'demo' ? 'Demo' : 'Enrollment'"
+                            [severity]="submission.type === 'demo' ? 'info' : 'success'"></p-tag>
+                    </td>
+                    <td>{{ submission.studentName }}</td>
+                    <td>{{ submission.parentName }}</td>
+                    <td>{{ submission.email }}</td>
+                    <td>{{ submission.course }}</td>
+                    <td>{{ submission.date }}</td>
+                    <td>
+                        <button pButton icon="pi pi-eye" class="p-button-text p-button-rounded"
+                            (click)="viewDetails(submission)" pTooltip="View Details"></button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        <i class="pi pi-inbox"></i>
+                        <p>No submissions found</p>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <!-- Detail Dialog -->
+    <p-dialog [(visible)]="detailDialog" header="Submission Details" [modal]="true" [style]="{ width: '500px' }">
+        @if (selectedSubmission) {
+        <div class="detail-content">
+            <div class="detail-section">
+                <h3>Personal Information</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="label">Student Name</span>
+                        <span class="value">{{ selectedSubmission.personalInfo?.studentName }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Parent Name</span>
+                        <span class="value">{{ selectedSubmission.personalInfo?.parentName }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Email</span>
+                        <span class="value">{{ selectedSubmission.personalInfo?.email }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Phone</span>
+                        <span class="value">{{ selectedSubmission.personalInfo?.phone }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-section">
+                <h3>Course Selection</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="label">Course</span>
+                        <span class="value">{{ selectedSubmission.courseSelection?.course }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Grade</span>
+                        <span class="value">{{ selectedSubmission.courseSelection?.grade || 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </p-dialog>
+</div>

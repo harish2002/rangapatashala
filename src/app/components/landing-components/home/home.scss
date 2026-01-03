@@ -1,0 +1,190 @@
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+  padding: 5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    padding: 6rem 2rem;
+  }
+}
+
+.cta-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cta-badge {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  background: rgba(134, 168, 25, 0.15);
+  color: #b8d84a;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(134, 168, 25, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.cta-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 1.25rem;
+  line-height: 1.2;
+
+  @media (min-width: 768px) {
+    font-size: 3rem;
+  }
+}
+
+.cta-subtitle {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  margin: 0 0 2.5rem;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+:host ::ng-deep {
+  .cta-primary-btn {
+    background: var(--primary-color) !important;
+    border: none !important;
+    color: white !important;
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 50px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 25px rgba(134, 168, 25, 0.4) !important;
+
+    &:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 8px 35px rgba(134, 168, 25, 0.5) !important;
+      background: #7a9c17 !important;
+    }
+
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+
+  .cta-secondary-btn {
+    background: transparent !important;
+    border: 2px solid rgba(255, 255, 255, 0.25) !important;
+    color: white !important;
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 50px !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+/* Decorative Elements */
+.cta-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(134, 168, 25, 0.15);
+
+  &.ring-1 {
+    width: 400px;
+    height: 400px;
+    top: -200px;
+    right: -150px;
+    animation: spin 30s linear infinite;
+  }
+
+  &.ring-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -150px;
+    left: -100px;
+    animation: spin 25s linear infinite reverse;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Legacy Classes (keep for compatibility) */
+.hero-section {
+  background-color: var(--surface-ground);
+  color: var(--text-color);
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.neet {
+  background-color: #4d84e2;
+}
+
+.jee {
+  background-color: #f0ad4e;
+}
+
+.board {
+  background-color: #d9534f;
+}
+
+:host ::ng-deep .p-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  color: var(--text-color);
+}
+
+:host ::ng-deep .p-card .p-card-body {
+  padding: 1rem;
+}

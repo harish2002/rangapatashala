@@ -1,0 +1,75 @@
+<div class="course-card-container">
+  <div class="card-image-wrapper">
+    <!-- Show skeleton while image is loading -->
+    <div *ngIf="imageLoading && !useGradientPlaceholder" class="image-skeleton">
+      <p-skeleton height="100%" width="100%" [style]="{borderRadius: '0'}"></p-skeleton>
+    </div>
+
+    <!-- Gradient Placeholder for courses without images -->
+    <div *ngIf="useGradientPlaceholder" class="gradient-placeholder" [style.background]="getGradientStyle().gradient">
+      <!-- Features displayed creatively in the placeholder -->
+      <div class="placeholder-features" *ngIf="parsedFeatures.length > 0">
+        <div class="feature-pill" *ngFor="let feature of parsedFeatures.slice(0, 4)">
+          <i class="pi pi-check-circle"></i>
+          <span>{{ feature }}</span>
+        </div>
+      </div>
+
+      <!-- Center icon -->
+      <div class="placeholder-icon-wrapper">
+        <i [class]="'pi ' + getGradientStyle().icon + ' placeholder-icon'"></i>
+      </div>
+
+      <!-- Decorative pattern -->
+      <div class="placeholder-pattern"></div>
+    </div>
+
+    <!-- Type badge in top right -->
+    <div class="type-badge">
+      <i [class]="'pi ' + getIcon(title)"></i>
+    </div>
+
+    <!-- Image with lazy loading and smooth transition -->
+    <img *ngIf="!useGradientPlaceholder" [src]="image" (error)="onImgError($any($event.target))" (load)="onImgLoaded()"
+      loading="lazy" class="course-image" [ngClass]="{'loaded': !imageLoading, 'has-error': imageError}"
+      alt="{{ title }}" />
+  </div>
+
+  <div class="card-content">
+    <h3 class="course-title">{{ title }}</h3>
+    <p class="course-description" [title]="description">{{ description }}</p>
+
+    <!-- Teacher Info -->
+    <div class="teacher-info" *ngIf="teacher">
+      <i class="pi pi-user"></i>
+      <span>{{ teacher }}</span>
+    </div>
+
+    <div class="course-meta">
+      <div class="meta-row">
+        <span class="rating" *ngIf="rating">
+          <i class="pi pi-star-fill"></i>
+          <span>{{ rating }}</span>
+        </span>
+        <span class="duration" *ngIf="duration">
+          <i class="pi pi-clock"></i>
+          <span>{{ duration }}</span>
+        </span>
+      </div>
+      <div class="meta-row" *ngIf="batchSize">
+        <span class="batch-size">
+          <i class="pi pi-users"></i>
+          <span>Batch: {{ batchSize }}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="course-footer">
+      <div class="price">{{ price }}</div>
+      <div class="button-group">
+        <button pButton type="button" label="Demo" class="p-button-outlined demo-btn" (click)="demo.emit()"></button>
+        <button pButton type="button" label="Enroll Now" class="enroll-btn" (click)="enroll.emit()"></button>
+      </div>
+    </div>
+  </div>
+</div>

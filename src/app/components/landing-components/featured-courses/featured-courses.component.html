@@ -1,0 +1,52 @@
+<div class="px-4 md:px-6 lg:px-8 featured-courses-container">
+  <div class="header">
+    <h2>Our Featured Courses</h2>
+    <p>From competitive exam preparation to strong foundational learning, we offer courses for every academic goal.</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+      <p>Loading courses...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <div class="error-message">
+      <i class="pi pi-exclamation-triangle" style="font-size: 2rem; color: var(--red-500)"></i>
+      <p>{{ error }}</p>
+      <button pButton type="button" label="Retry" icon="pi pi-refresh" (click)="loadFeaturedCourses()"></button>
+    </div>
+  </div>
+
+  <!-- Courses Grid -->
+  <div *ngIf="!loading && !error" class="courses-grid">
+    <app-course-card 
+      *ngFor="let course of featuredCourses" 
+      [title]="course.name"
+      [description]="course.description"
+      [rating]="course.ratings"
+      [duration]="course.duration"
+      [students]="(course.no_of_enrolled || course.noOfEnrolled) + '+ students'"
+      [price]=" '₹ ' + course.cost.replace('₹', '')"
+      [image]="course.imageUrl"
+      [features]="Array.isArray(course.features) ? course.features : [course.features]"
+      (demo)="onDemo(course)"
+      (enroll)="onEnroll(course)">
+    </app-course-card>
+  </div>
+
+  <!-- No Courses Message -->
+  <div *ngIf="!loading && !error && featuredCourses.length === 0" class="no-courses">
+    <div class="no-courses-message">
+      <i class="pi pi-info-circle" style="font-size: 2rem; color: var(--blue-500)"></i>
+      <p>No featured courses available at the moment.</p>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error" class="footer">
+    <button pButton type="button" label="View All Courses" icon="pi pi-arrow-right" iconPos="right" (click)="viewAllCourses()"></button>
+  </div>
+</div>

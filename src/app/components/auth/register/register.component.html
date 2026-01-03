@@ -1,0 +1,199 @@
+<div class="register-container">
+    <div class="register-card">
+        <!-- Logo & Header -->
+        <div class="register-header">
+            <div class="logo-wrapper">
+                <img src="/assets/logo.jpg" alt="Rangapatashala" class="logo-image" />
+            </div>
+            <h1 class="register-title">Join Rangapatashala</h1>
+            <p class="register-subtitle">Start your learning journey today</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="steps-wrapper">
+            <div class="step-indicators">
+                @for (step of steps; track step.label; let i = $index) {
+                <div class="step-item" [class.active]="currentStep >= i" [class.completed]="currentStep > i">
+                    <div class="step-circle">
+                        @if (currentStep > i) {
+                        <i class="pi pi-check"></i>
+                        } @else {
+                        {{ i + 1 }}
+                        }
+                    </div>
+                    <span class="step-label">{{ step.label }}</span>
+                </div>
+                @if (i < steps.length - 1) { <div class="step-line" [class.active]="currentStep > i">
+            </div>
+            }
+            }
+        </div>
+    </div>
+
+    <!-- Messages -->
+    @if (errorMessage) {
+    <p-message severity="error" [text]="errorMessage" styleClass="mb-4 w-full"></p-message>
+    }
+    @if (successMessage) {
+    <p-message severity="success" [text]="successMessage" styleClass="mb-4 w-full"></p-message>
+    }
+
+    <!-- Registration Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+
+        <!-- Step 1: Role Selection -->
+        @if (currentStep === 0) {
+        <div class="step-content" [@slideIn]>
+            <h3 class="step-title">I am a...</h3>
+            <div class="role-options">
+                @for (option of roleOptions; track option.value) {
+                <div class="role-card" [class.selected]="f['role'].value === option.value"
+                    (click)="registerForm.patchValue({ role: option.value })">
+                    <div class="role-icon-wrapper">
+                        <i [class]="option.icon + ' role-icon'"></i>
+                    </div>
+                    <span class="role-label">{{ option.label }}</span>
+                    @if (f['role'].value === option.value) {
+                    <i class="pi pi-check-circle role-check"></i>
+                    }
+                </div>
+                }
+            </div>
+            <button pButton type="button" label="Continue" class="next-button" (click)="nextStep()"></button>
+        </div>
+        }
+
+        <!-- Step 2: Personal Details -->
+        @if (currentStep === 1) {
+        <div class="step-content">
+            <div class="form-field">
+                <label for="displayName" class="form-label">Full Name</label>
+                <div class="input-wrapper">
+                    <i class="pi pi-user input-icon"></i>
+                    <input pInputText id="displayName" type="text" formControlName="displayName"
+                        placeholder="Enter your full name" class="form-input" />
+                </div>
+                @if (f['displayName'].touched && f['displayName'].errors) {
+                <small class="error-text">
+                    @if (f['displayName'].errors['required']) {
+                    Name is required
+                    } @else if (f['displayName'].errors['minlength']) {
+                    Name must be at least 2 characters
+                    }
+                </small>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="pi pi-envelope input-icon"></i>
+                    <input pInputText id="email" type="email" formControlName="email" placeholder="Enter your email"
+                        class="form-input" />
+                </div>
+                @if (f['email'].touched && f['email'].errors) {
+                <small class="error-text">
+                    @if (f['email'].errors['required']) {
+                    Email is required
+                    } @else if (f['email'].errors['email']) {
+                    Please enter a valid email
+                    }
+                </small>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="phone" class="form-label">Phone Number <span class="optional">(Optional)</span></label>
+                <div class="input-wrapper">
+                    <i class="pi pi-phone input-icon"></i>
+                    <input pInputText id="phone" type="tel" formControlName="phone"
+                        placeholder="Enter 10-digit mobile number" class="form-input" />
+                </div>
+                @if (f['phone'].touched && f['phone'].errors) {
+                <small class="error-text">Please enter a valid 10-digit mobile number</small>
+                }
+            </div>
+
+            <div class="button-group">
+                <button pButton type="button" label="Back" icon="pi pi-arrow-left" class="back-button"
+                    (click)="prevStep()"></button>
+                <button pButton type="button" label="Continue" class="next-button" (click)="nextStep()"></button>
+            </div>
+        </div>
+        }
+
+        <!-- Step 3: Password -->
+        @if (currentStep === 2) {
+        <div class="step-content">
+            <div class="form-field">
+                <label for="password" class="form-label">Create Password</label>
+                <div class="input-wrapper">
+                    <i class="pi pi-lock input-icon"></i>
+                    <p-password id="password" formControlName="password" placeholder="Create a strong password"
+                        [toggleMask]="true" styleClass="w-full" inputStyleClass="form-input password-input"
+                        promptLabel="Choose a password" weakLabel="Weak" mediumLabel="Medium"
+                        strongLabel="Strong"></p-password>
+                </div>
+                @if (f['password'].touched && f['password'].errors) {
+                <small class="error-text">
+                    @if (f['password'].errors['required']) {
+                    Password is required
+                    } @else if (f['password'].errors['minlength']) {
+                    Password must be at least 6 characters
+                    }
+                </small>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <div class="input-wrapper">
+                    <i class="pi pi-lock input-icon"></i>
+                    <p-password id="confirmPassword" formControlName="confirmPassword"
+                        placeholder="Confirm your password" [toggleMask]="true" [feedback]="false" styleClass="w-full"
+                        inputStyleClass="form-input password-input"></p-password>
+                </div>
+                @if (f['confirmPassword'].touched && f['confirmPassword'].errors) {
+                <small class="error-text">
+                    @if (f['confirmPassword'].errors['required']) {
+                    Please confirm your password
+                    } @else if (f['confirmPassword'].errors['mismatch']) {
+                    Passwords do not match
+                    }
+                </small>
+                }
+            </div>
+
+            <div class="button-group">
+                <button pButton type="button" label="Back" icon="pi pi-arrow-left" class="back-button"
+                    (click)="prevStep()"></button>
+                <button pButton type="submit" label="Create Account" class="submit-button"
+                    [loading]="authService.loading()" [disabled]="authService.loading()"></button>
+            </div>
+        </div>
+        }
+    </form>
+
+    <!-- Divider -->
+    <p-divider align="center" styleClass="my-4">
+        <span class="divider-text">or sign up with</span>
+    </p-divider>
+
+    <!-- Google Signup -->
+    <button pButton type="button" class="google-button" [loading]="authService.loading()"
+        [disabled]="authService.loading()" (click)="onGoogleSignup()">
+        <i class="pi pi-google mr-2"></i>
+        Continue with Google
+    </button>
+
+    <!-- Login Link -->
+    <p class="login-text">
+        Already have an account?
+        <a routerLink="/login" class="login-link">Sign in</a>
+    </p>
+</div>
+
+<!-- Decorative Elements -->
+<div class="decorative-circle circle-1"></div>
+<div class="decorative-circle circle-2"></div>
+</div>

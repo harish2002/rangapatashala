@@ -1,0 +1,111 @@
+<div class="students-hub-page">
+    <!-- Hero Section -->
+    <section class="hub-hero">
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-up">
+                <i class="pi pi-graduation-cap"></i>
+                Students Hub
+            </h1>
+            <p class="hero-subtitle animate-fade-up delay-200">
+                Your one-stop destination for comprehensive learning resources from Class 6 to competitive exams
+            </p>
+        </div>
+        <div class="hero-pattern"></div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="hub-content">
+        <div class="hub-container">
+            <!-- Sidebar Categories -->
+            <aside class="hub-sidebar">
+                <nav class="category-nav">
+                    <ul class="category-list">
+                        <li *ngFor="let cat of categories" class="category-item"
+                            [class.active]="activeCategory === cat.id" (click)="setActiveCategory(cat.id)">
+                            <i [class]="cat.icon"></i>
+                            <span>{{ cat.label }}</span>
+                            <i class="pi pi-chevron-right arrow"></i>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="hub-main">
+                <div class="content-header">
+                    <div class="category-info">
+                        <h2 class="category-title">
+                            <i [class]="getActiveCategory()?.icon"></i>
+                            {{ getActiveCategory()?.label }}
+                        </h2>
+                        <p class="category-description">{{ getActiveCategory()?.description }}</p>
+                    </div>
+
+                    <!-- Category Chips -->
+                    <div class="category-chips">
+                        <button *ngFor="let cat of categories" class="chip" [class.active]="activeCategory === cat.id"
+                            (click)="setActiveCategory(cat.id)">
+                            {{ cat.label }}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub Items Grid -->
+                <div class="items-grid">
+                    <a *ngFor="let item of getActiveCategory()?.subItems; let i = index" [routerLink]="item.routerLink"
+                        class="item-card animate-fade-up" [style.animation-delay]="(i * 0.05) + 's'">
+                        <div class="item-icon">
+                            <i [class]="item.icon"></i>
+                        </div>
+                        <div class="item-content">
+                            <h3 class="item-title">{{ item.label }}</h3>
+                            <p class="item-description">{{ item.description }}</p>
+                        </div>
+                        <div class="item-arrow">
+                            <i class="pi pi-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="quick-links">
+        <div class="section-container">
+            <h2 class="section-title center">Popular Courses</h2>
+            <p class="section-subtitle">Start your learning journey with our most popular courses</p>
+
+            <div class="quick-cards">
+                <a routerLink="/courses" class="quick-card">
+                    <div class="quick-image">
+                        <img src="/neet.png" alt="NEET Preparation">
+                    </div>
+                    <h3>NEET Preparation</h3>
+                    <p>Complete medical entrance preparation</p>
+                </a>
+                <a routerLink="/courses" class="quick-card">
+                    <div class="quick-image">
+                        <img src="/jee.png" alt="JEE Mains & Advanced">
+                    </div>
+                    <h3>JEE Mains & Advanced</h3>
+                    <p>Engineering entrance excellence</p>
+                </a>
+                <a routerLink="/courses" class="quick-card">
+                    <div class="quick-image">
+                        <img src="/micro batches.png" alt="Micro Batches">
+                    </div>
+                    <h3>Micro Batches</h3>
+                    <p>Small group personalized learning</p>
+                </a>
+                <a routerLink="/courses" class="quick-card">
+                    <div class="quick-image">
+                        <img src="/personal tutoring.png" alt="Personal Tutoring">
+                    </div>
+                    <h3>Personal Tutoring</h3>
+                    <p>One-on-one coaching sessions</p>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
