@@ -1,52 +1,95 @@
-<div class="px-4 md:px-6 lg:px-8 featured-courses-container">
-  <div class="header">
-    <h2>Our Featured Courses</h2>
+<div class="featured-courses-section">
+  <div class="section-header">
+    <span class="section-badge">📚 Our Programs</span>
+    <h2>Featured Courses</h2>
     <p>From competitive exam preparation to strong foundational learning, we offer courses for every academic goal.</p>
   </div>
 
-  <!-- Loading State -->
-  <div *ngIf="loading" class="loading-container">
-    <div class="loading-spinner">
-      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
-      <p>Loading courses...</p>
+  <div class="programs-grid">
+    <div class="program-card" *ngFor="let program of programCards">
+      <!-- Card Banner with Image Background -->
+      <div class="card-banner">
+        <!-- Decorative Elements -->
+        <div class="confetti-left">✨</div>
+        <div class="confetti-right">🌟</div>
+
+        <!-- Badges Row -->
+        <div class="badges-row">
+          <span class="online-badge" *ngIf="program.isOnline">ONLINE</span>
+          <span class="program-badge">{{ program.badge }}</span>
+        </div>
+
+        <!-- Course Image -->
+        <div class="banner-content">
+          <img [src]="getImagePath(program.image)" [alt]="program.name" class="course-image" />
+        </div>
+
+        <!-- Discount Tag -->
+        <div class="discount-tag">
+          <span class="flat-text">FLAT</span>
+          <span class="discount-value">{{ program.discount }}%</span>
+          <span class="off-text">OFF</span>
+        </div>
+      </div>
+
+      <!-- Card Content -->
+      <div class="card-content">
+        <div class="title-row">
+          <div class="title-info">
+            <h3>{{ program.name }}</h3>
+            <span class="subtitle">{{ program.subtitle }}</span>
+          </div>
+          <div class="action-icons">
+            <span class="bilingual-badge" *ngIf="program.isBilingual">Bilingual</span>
+            <a href="https://wa.me/917358895387" target="_blank" class="whatsapp-icon">
+              <i class="pi pi-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <p class="description">{{ program.description }}</p>
+
+        <!-- Date Info -->
+        <div class="date-info">
+          <span class="date-item">
+            <i class="pi pi-calendar"></i>
+            Starts on <strong>{{ program.startDate }}</strong>
+          </span>
+          <span class="date-separator">|</span>
+          <span class="date-item">
+            Ends on <strong>{{ program.endDate }}</strong>
+          </span>
+        </div>
+
+        <!-- Features Bar -->
+        <div class="features-bar">
+          <div class="features-left">
+            <i class="pi pi-check-circle"></i>
+            <span>{{ program.features.join(' • ') }}</span>
+          </div>
+        </div>
+
+        <!-- Pricing & Actions -->
+        <div class="pricing-actions">
+          <div class="pricing">
+            <span class="current-price">₹{{ program.discountedPrice.toLocaleString() }}</span>
+            <span class="original-price">₹{{ program.originalPrice.toLocaleString() }}</span>
+            <span class="discount-badge">
+              <i class="pi pi-tag"></i>
+              Discount of {{ program.discount }}% applied
+            </span>
+          </div>
+          <div class="action-buttons">
+            <button pButton type="button" label="EXPLORE" class="explore-btn" (click)="onExplore(program)"></button>
+            <button pButton type="button" label="BUY NOW" class="buy-btn" (click)="onEnroll(program)"></button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Error State -->
-  <div *ngIf="error && !loading" class="error-container">
-    <div class="error-message">
-      <i class="pi pi-exclamation-triangle" style="font-size: 2rem; color: var(--red-500)"></i>
-      <p>{{ error }}</p>
-      <button pButton type="button" label="Retry" icon="pi pi-refresh" (click)="loadFeaturedCourses()"></button>
-    </div>
-  </div>
-
-  <!-- Courses Grid -->
-  <div *ngIf="!loading && !error" class="courses-grid">
-    <app-course-card 
-      *ngFor="let course of featuredCourses" 
-      [title]="course.name"
-      [description]="course.description"
-      [rating]="course.ratings"
-      [duration]="course.duration"
-      [students]="(course.no_of_enrolled || course.noOfEnrolled) + '+ students'"
-      [price]=" '₹ ' + course.cost.replace('₹', '')"
-      [image]="course.imageUrl"
-      [features]="Array.isArray(course.features) ? course.features : [course.features]"
-      (demo)="onDemo(course)"
-      (enroll)="onEnroll(course)">
-    </app-course-card>
-  </div>
-
-  <!-- No Courses Message -->
-  <div *ngIf="!loading && !error && featuredCourses.length === 0" class="no-courses">
-    <div class="no-courses-message">
-      <i class="pi pi-info-circle" style="font-size: 2rem; color: var(--blue-500)"></i>
-      <p>No featured courses available at the moment.</p>
-    </div>
-  </div>
-
-  <div *ngIf="!loading && !error" class="footer">
-    <button pButton type="button" label="View All Courses" icon="pi pi-arrow-right" iconPos="right" (click)="viewAllCourses()"></button>
+  <div class="section-footer">
+    <button pButton type="button" label="View All Courses" icon="pi pi-arrow-right" iconPos="right" class="view-all-btn"
+      (click)="viewAllCourses()"></button>
   </div>
 </div>

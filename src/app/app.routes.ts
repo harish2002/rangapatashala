@@ -31,6 +31,36 @@ export const routes: Routes = [
         data: { animation: 'StudentsHubPage' }
     },
     {
+        path: 'courses/neet',
+        loadComponent: () => import('./components/course-details/neet-details/neet-details.component').then(m => m.NeetDetailsComponent),
+        data: { animation: 'NeetDetailsPage' }
+    },
+    {
+        path: 'courses/jee',
+        loadComponent: () => import('./components/course-details/jee-details/jee-details.component').then(m => m.JeeDetailsComponent),
+        data: { animation: 'JeeDetailsPage' }
+    },
+    {
+        path: 'courses/foundation',
+        loadComponent: () => import('./components/course-details/foundation-details/foundation-details.component').then(m => m.FoundationDetailsComponent),
+        data: { animation: 'FoundationDetailsPage' }
+    },
+    {
+        path: 'courses/board',
+        loadComponent: () => import('./components/course-details/board-details/board-details.component').then(m => m.BoardDetailsComponent),
+        data: { animation: 'BoardDetailsPage' }
+    },
+    {
+        path: 'courses/languages',
+        loadComponent: () => import('./components/course-details/language-details/language-details.component').then(m => m.LanguageDetailsComponent),
+        data: { animation: 'LanguageDetailsPage' }
+    },
+    {
+        path: 'courses/olympiads',
+        loadComponent: () => import('./components/course-details/olympiad-details/olympiad-details.component').then(m => m.OlympiadDetailsComponent),
+        data: { animation: 'OlympiadDetailsPage' }
+    },
+    {
         path: 'contact',
         component: ContactComponent,
         data: { animation: 'ContactPage' }

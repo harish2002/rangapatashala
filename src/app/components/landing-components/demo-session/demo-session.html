@@ -1,162 +1,288 @@
-<div class="px-4 py-6 md:px-6 lg:px-8" [style.color]="'var(--text-color)'">
-  <a routerLink="/" class="secondary-text" style="text-decoration:none">
-    <i class="pi pi-chevron-left mr-2"></i>
-    Back to Home
-  </a>
-
-  <h1 class="text-center text-3xl md:text-4xl font-bold mt-3">Book Your Learning Journey</h1>
-  <p class="text-center text-xl secondary-text mt-2">Start your educational journey with Rangapatashala. Choose between a free demo session or inquire about our comprehensive courses.</p>
-
-  <div class="grid mt-4">
-    <div class="col-12 md:col-6 p-3">
-      <div class="option-card" [class.active]="selectedFlow === 'demo'" (click)="selectFlow('demo')">
-        <div class="flex align-items-start gap-3">
-          <i class="pi pi-calendar text-2xl" style="color: var(--primary-color)"></i>
-          <div>
-            <div class="font-bold mb-1">Free Demo Session</div>
-            <div class="secondary-text">Experience our teaching methodology</div>
-            <ul class="secondary-text mt-3">
-              <li>1-hour interactive session</li>
-              <li>Meet your potential teacher</li>
-              <li>Personalized learning assessment</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="col-12 md:col-6 p-3">
-      <div class="option-card" [class.active]="selectedFlow === 'enroll'" (click)="selectFlow('enroll')">
-        <div class="flex align-items-start gap-3">
-          <i class="pi pi-book text-2xl" style="color: var(--primary-color)"></i>
-          <div>
-            <div class="font-bold mb-1">Course Enrollment</div>
-            <div class="secondary-text">Join our comprehensive programs</div>
-            <ul class="secondary-text mt-3">
-              <li>Complete curriculum coverage</li>
-              <li>Regular assessments</li>
-              <li>Dedicated support</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<div class="enrollment-page">
+  <!-- Hero Section -->
+  <div class="enrollment-hero">
+    <button pButton type="button" icon="pi pi-arrow-left" label="Back to Courses" class="back-btn"
+      (click)="goBack()"></button>
+    <div class="hero-content">
+      <span class="hero-badge">📝 Enrollment Form</span>
+      <h1>Join Ranga Patashala</h1>
+      <p>Fill out the form below to enroll in your chosen program. Our team will contact you shortly.</p>
     </div>
   </div>
 
-  <div class="form-card mt-3">
-    <div class="flex align-items-center gap-2 mb-3">
-      <i class="pi" [ngClass]="selectedFlow === 'demo' ? 'pi-calendar' : 'pi-book'" style="color: var(--primary-color)"></i>
-      <div class="font-medium">{{ selectedFlow === 'demo' ? 'Demo Session Request' : 'Course Enrollment Inquiry' }}</div>
-    </div>
-    <div class="secondary-text mb-3">Provide your information to proceed</div>
+  <!-- Form Container -->
+  <div class="form-container">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="enrollment-form">
 
-    <form class="grid" [formGroup]="form" (ngSubmit)="onSubmit()">
-      <div class="col-12 md:col-6">
-        <label class="block mb-2">Student Name *</label>
-        <input class="w-full" type="text" pInputText placeholder="Enter student's full name" formControlName="studentName" />
-        <div class="field-error" *ngIf="form.get('studentName')?.touched && form.get('studentName')?.invalid">Student name is required.</div>
-      </div>
-      <div class="col-12 md:col-6">
-        <label class="block mb-2">Parent/Guardian Name *</label>
-        <input class="w-full" type="text" pInputText placeholder="Enter parent's full name" formControlName="parentName" />
-        <div class="field-error" *ngIf="form.get('parentName')?.touched && form.get('parentName')?.invalid">Parent/Guardian name is required.</div>
-      </div>
-      <div class="col-12 md:col-6">
-        <label class="block mb-2">Email Address *</label>
-        <input class="w-full" type="email" pInputText placeholder="your.email@example.com" formControlName="email" />
-        <div class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">Enter a valid email.</div>
-      </div>
-      <div class="col-12 md:col-6">
-        <label class="block mb-2">Phone Number *</label>
-        <input class="w-full" type="text" pInputText placeholder="7358895387" formControlName="phone" />
-        <div class="field-error" *ngIf="form.get('phone')?.touched && form.get('phone')?.invalid">Enter a valid phone number.</div>
-      </div>
-      <div class="col-12 md:col-6">
-        <label class="block mb-2">Student Age</label>
-        <input class="w-full" type="number" pInputText placeholder="Age in years" formControlName="age" />
-        <div class="field-error" *ngIf="form.get('age')?.touched && form.get('age')?.invalid">Age must be between 3 and 25.</div>
-      </div>
-      <div class="col-12 md:col-6"></div>
-      <div class="col-12">
-        <label class="block mb-2">Course *</label>
-                                <p-select class="w-full" [options]="courses" formControlName="course" optionLabel="label" optionValue="value" placeholder="Select a course"></p-select>
-        <div class="field-error" *ngIf="form.get('course')?.touched && form.get('course')?.invalid">Please select a course.</div>
-      </div>
-      <div class="col-12">
-        <label class="block mb-2">Current Grade/Standard</label>
-        <input class="w-full" type="text" pInputText placeholder="e.g., Class 10, 12th, College 1st year" formControlName="grade" />
-      </div>
-
-      <div class="col-12 md:col-6" *ngIf="selectedFlow === 'demo'">
-        <label class="block mb-2">Preferred Date</label>
-                                        <p-datepicker class="w-full" formControlName="demoDate" inputId="demo-date" [showIcon]="true"></p-datepicker>
-      </div>
-      <div class="col-12 md:col-6" *ngIf="selectedFlow === 'demo'">
-        <label class="block mb-2">Preferred Time</label>
-        <p-select class="w-full" [options]="timeSlots" formControlName="timeSlot" optionLabel="label" optionValue="value" placeholder="Select time slot"></p-select>
-      </div>
-
-      <div class="col-12" *ngIf="selectedFlow === 'demo'">
-        <label class="block mb-2">Specific Topics of Interest</label>
-        <textarea class="w-full" pTextarea rows="3" placeholder="Any specific topics you'd like to cover in the demo session?" formControlName="topics"></textarea>
-      </div>
-
-      <div class="col-12 md:col-6" *ngIf="selectedFlow === 'enroll'">
-        <label class="block mb-2">Preferred Start Date</label>
-        <p-datepicker class="w-full" formControlName="startDate" inputId="start-date" [showIcon]="true"></p-datepicker>
-      </div>
-      <div class="col-12 md:col-6" *ngIf="selectedFlow === 'enroll'">
-        <label class="block mb-2">Course Duration</label>
-        <p-select class="w-full" [options]="durationOptions" formControlName="duration" optionLabel="label" optionValue="value" placeholder="Select duration"></p-select>
-      </div>
-      
-      <div class="col-12 md:col-6" *ngIf="selectedFlow === 'enroll'">
-        <label class="block mb-2">Batch Preference</label>
-        <p-select class="w-full" [options]="batchOptions" formControlName="batchPreference" optionLabel="label" optionValue="value" placeholder="Select batch type"></p-select>
-      </div>
-      <div class="col-12" *ngIf="selectedFlow === 'enroll'">
-        <label class="block mb-2">Previous Learning Experience</label>
-        <textarea class="w-full" pTextarea rows="3" placeholder="Tell us about any previous coaching, online courses, or self-study experience" formControlName="previousExperience"></textarea>
-      </div>
-
-      <div class="col-12">
-        <label class="block mb-2">Preferred Days</label>
-        <div class="flex align-items-center gap-2 flex-wrap">
-          <button type="button" class="chip" *ngFor="let d of preferredDays" [class.active]="isDaySelected(d)" (click)="toggleDay(d)">{{ d }}</button>
+      <!-- Course Selection -->
+      <div class="form-section">
+        <h2 class="section-title">
+          <i class="pi pi-book"></i>
+          Select Your Course
+        </h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="courseType">Course Type <span class="required">*</span></label>
+            <p-select id="courseType" formControlName="courseType" [options]="courseTypes" placeholder="Select a course"
+              (onChange)="onCourseTypeChange($event)" styleClass="w-full">
+            </p-select>
+            <small class="error-text" *ngIf="form.get('courseType')?.touched && form.get('courseType')?.invalid">
+              Please select a course
+            </small>
+          </div>
         </div>
       </div>
 
-      <div class="col-12">
-        <label class="block mb-2">Learning Goals & Expectations</label>
-        <textarea class="w-full" pTextarea rows="3" placeholder="What do you hope to achieve? Any specific goals or expectations?" formControlName="goals"></textarea>
-      </div>
-      <div class="col-12">
-        <label class="block mb-2">Special Requirements or Accommodations</label>
-        <textarea class="w-full" pTextarea rows="3" placeholder="Any special learning needs, accessibility requirements, or other considerations" formControlName="requirements"></textarea>
-      </div>
-
-      <div class="col-12">
-        <label class="block mb-2">How did you hear about us?</label>
-        <p-select class="w-full" [options]="heardAboutUsOptions" formControlName="heardAboutUs" optionLabel="label" optionValue="value" placeholder="Select option"></p-select>
-      </div>
-
-      <div class="col-12">
-        <div class="flex align-items-center gap-2">
-          <p-checkbox formControlName="agree" binary="true"></p-checkbox>
-          <span>I agree to the <a href="#" class="primary-text">Terms of Service</a> and <a href="#" class="primary-text">Privacy Policy</a></span>
+      <!-- Personal Information -->
+      <div class="form-section" *ngIf="selectedCourseType">
+        <h2 class="section-title">
+          <i class="pi pi-user"></i>
+          Personal Information
+        </h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="studentName">Student Name <span class="required">*</span></label>
+            <input pInputText id="studentName" formControlName="studentName" placeholder="Enter student's full name">
+            <small class="error-text" *ngIf="form.get('studentName')?.touched && form.get('studentName')?.invalid">
+              Student name is required
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="parentName">Parent/Guardian Name <span class="required">*</span></label>
+            <input pInputText id="parentName" formControlName="parentName" placeholder="Enter parent's full name">
+            <small class="error-text" *ngIf="form.get('parentName')?.touched && form.get('parentName')?.invalid">
+              Parent name is required
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input pInputText id="email" formControlName="email" type="email" placeholder="email@example.com">
+            <small class="error-text" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+              Please enter a valid email
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input pInputText id="phone" formControlName="phone" placeholder="10-digit mobile number">
+            <small class="error-text" *ngIf="form.get('phone')?.touched && form.get('phone')?.invalid">
+              Please enter a valid 10-digit phone number
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="whatsappNumber">WhatsApp Number <span class="required">*</span></label>
+            <div class="input-with-action">
+              <input pInputText id="whatsappNumber" formControlName="whatsappNumber"
+                placeholder="10-digit WhatsApp number">
+              <button type="button" pButton class="copy-btn" (click)="copyPhoneToWhatsapp()" pTooltip="Copy from phone">
+                <i class="pi pi-copy"></i>
+              </button>
+            </div>
+            <small class="error-text"
+              *ngIf="form.get('whatsappNumber')?.touched && form.get('whatsappNumber')?.invalid">
+              Please enter a valid 10-digit WhatsApp number
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="studentAge">Student Age <span class="required">*</span></label>
+            <input pInputText id="studentAge" formControlName="studentAge" type="number" placeholder="Age in years">
+            <small class="error-text" *ngIf="form.get('studentAge')?.touched && form.get('studentAge')?.invalid">
+              Age must be between 5 and 25
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="schoolName">School Name <span class="required">*</span></label>
+            <input pInputText id="schoolName" formControlName="schoolName" placeholder="Enter school name">
+            <small class="error-text" *ngIf="form.get('schoolName')?.touched && form.get('schoolName')?.invalid">
+              School name is required
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="bloodGroup">Student Blood Group</label>
+            <p-select id="bloodGroup" formControlName="bloodGroup" [options]="bloodGroups"
+              placeholder="Select blood group" styleClass="w-full">
+            </p-select>
+          </div>
+          <div class="form-field full-width">
+            <label for="address">Address <span class="required">*</span></label>
+            <textarea pTextarea id="address" formControlName="address" rows="3"
+              placeholder="Enter full address"></textarea>
+            <small class="error-text" *ngIf="form.get('address')?.touched && form.get('address')?.invalid">
+              Address is required
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="studentAadhar">Student's Aadhar Number</label>
+            <input pInputText id="studentAadhar" formControlName="studentAadhar" placeholder="12-digit Aadhar number">
+            <small class="error-text" *ngIf="form.get('studentAadhar')?.touched && form.get('studentAadhar')?.invalid">
+              Please enter a valid 12-digit Aadhar number
+            </small>
+          </div>
+          <div class="form-field">
+            <label for="parentAadhar">Parent's Aadhar Number</label>
+            <input pInputText id="parentAadhar" formControlName="parentAadhar" placeholder="12-digit Aadhar number">
+            <small class="error-text" *ngIf="form.get('parentAadhar')?.touched && form.get('parentAadhar')?.invalid">
+              Please enter a valid 12-digit Aadhar number
+            </small>
+          </div>
         </div>
-        <div class="field-error" *ngIf="form.get('agree')?.touched && form.get('agree')?.invalid">You must agree before submitting.</div>
       </div>
 
-      <div class="col-12">
-        <p-button 
-          [style]="{ width: '100%' }" 
-          type="submit" 
-          [label]="isSubmitting ? 'Submitting...' : (selectedFlow === 'demo' ? 'Book Demo Session' : 'Submit Enrollment Inquiry')"
-          [loading]="isSubmitting"
-          [disabled]="isSubmitting">
-        </p-button>
+      <!-- NEET Course Selection -->
+      <div class="form-section" *ngIf="selectedCourseType === 'NEET'">
+        <h2 class="section-title">
+          <i class="pi pi-heart"></i>
+          NEET Program Selection
+        </h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="selectedCourse">Select Your NEET Program <span class="required">*</span></label>
+            <p-select id="selectedCourse" formControlName="selectedCourse" [options]="neetCourses"
+              placeholder="Choose a NEET program" styleClass="w-full">
+            </p-select>
+          </div>
+        </div>
       </div>
+
+      <!-- JEE Course Selection -->
+      <div class="form-section" *ngIf="selectedCourseType === 'JEE'">
+        <h2 class="section-title">
+          <i class="pi pi-bolt"></i>
+          JEE Program Selection
+        </h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="selectedCourse">Select Your JEE Program <span class="required">*</span></label>
+            <p-select id="selectedCourse" formControlName="selectedCourse" [options]="jeeCourses"
+              placeholder="Choose a JEE program" styleClass="w-full">
+            </p-select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Board Excellence Options -->
+      <div class="form-section" *ngIf="selectedCourseType === 'Board Excellence'">
+        <h2 class="section-title">
+          <i class="pi pi-graduation-cap"></i>
+          Board Excellence Details
+        </h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="grade">Grade <span class="required">*</span></label>
+            <p-select id="grade" formControlName="grade" [options]="boardGrades" placeholder="Select grade"
+              styleClass="w-full">
+            </p-select>
+          </div>
+          <div class="form-field">
+            <label for="curriculum">Curriculum <span class="required">*</span></label>
+            <p-select id="curriculum" formControlName="curriculum" [options]="boardCurriculumOptions"
+              placeholder="Select curriculum" styleClass="w-full">
+            </p-select>
+          </div>
+          <div class="form-field full-width">
+            <label for="subjects">Subjects to Enroll <span class="required">*</span></label>
+            <p class="field-hint">💡 Choosing Science Combo or Social Science Combo will be budget-friendly!</p>
+            <p-multiSelect id="subjects" formControlName="subjects" [options]="boardSubjects"
+              placeholder="Select subjects" styleClass="w-full" display="chip">
+            </p-multiSelect>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foundation Program Options -->
+      <div class="form-section" *ngIf="selectedCourseType === 'Foundation Program'">
+        <h2 class="section-title">
+          <i class="pi pi-book"></i>
+          Foundation Program Details
+        </h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="foundationGrade">Select Your Class <span class="required">*</span></label>
+            <p-select id="foundationGrade" formControlName="foundationGrade" [options]="foundationGrades"
+              placeholder="Select your class" styleClass="w-full">
+            </p-select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Olympiad Options -->
+      <div class="form-section" *ngIf="selectedCourseType === 'Olympiads'">
+        <h2 class="section-title">
+          <i class="pi pi-trophy"></i>
+          Olympiad Details
+        </h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="olympiadGrade">Grade <span class="required">*</span></label>
+            <p-select id="olympiadGrade" formControlName="olympiadGrade" [options]="olympiadGrades"
+              placeholder="Select grade" styleClass="w-full">
+            </p-select>
+          </div>
+          <div class="form-field">
+            <label for="olympiads">Olympiads to Enroll <span class="required">*</span></label>
+            <p-multiSelect id="olympiads" formControlName="olympiads" [options]="olympiadOptions"
+              placeholder="Select olympiads" styleClass="w-full" display="chip">
+            </p-multiSelect>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hindi & English Options -->
+      <div class="form-section" *ngIf="selectedCourseType === 'Hindi & English Foundation'">
+        <h2 class="section-title">
+          <i class="pi pi-pencil"></i>
+          Language Course Details
+        </h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="languageGrade">Grade <span class="required">*</span></label>
+            <input pInputText id="languageGrade" formControlName="languageGrade" placeholder="Enter your grade/class">
+          </div>
+          <div class="form-field">
+            <label for="languageCourses">Courses to Enroll <span class="required">*</span></label>
+            <p-multiSelect id="languageCourses" formControlName="languageCourses" [options]="languageCourses"
+              placeholder="Select courses" styleClass="w-full" display="chip">
+            </p-multiSelect>
+          </div>
+        </div>
+      </div>
+
+      <!-- How did you hear about us -->
+      <div class="form-section" *ngIf="selectedCourseType">
+        <h2 class="section-title">
+          <i class="pi pi-info-circle"></i>
+          Additional Information
+        </h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="heardAboutUs">How did you hear about us?</label>
+            <p-select id="heardAboutUs" formControlName="heardAboutUs" [options]="heardAboutUsOptions"
+              placeholder="Select an option" styleClass="w-full">
+            </p-select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms & Submit -->
+      <div class="form-section" *ngIf="selectedCourseType">
+        <div class="terms-section">
+          <p-checkbox formControlName="agree" [binary]="true" inputId="agree">
+          </p-checkbox>
+          <label for="agree" class="terms-label">
+            I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+            <span class="required">*</span>
+          </label>
+        </div>
+        <small class="error-text" *ngIf="form.get('agree')?.touched && form.get('agree')?.invalid">
+          You must agree to the terms to proceed
+        </small>
+
+        <div class="submit-section">
+          <button pButton type="submit" label="Submit Enrollment" icon="pi pi-send" class="submit-btn"
+            [loading]="isSubmitting" [disabled]="isSubmitting">
+          </button>
+        </div>
+      </div>
+
     </form>
   </div>
 </div>
-

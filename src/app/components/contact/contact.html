@@ -1,158 +1,147 @@
-<div class="contact-page p-4 md:p-8">
-  <div class="text-center mb-6">
-    <h1 class="text-5xl font-bold">Contact Us</h1>
-    <p class="text-xl text-color-secondary mt-3">Have questions about our courses? Need help choosing the right learning
-      path?<br>Our education counselors are here to guide you every step of the way.</p>
-  </div>
-
-  <div class="grid justify-content-center mb-6">
-    <div class="col-12 md:col-6 lg:col-3" *ngFor="let card of supportCards">
-      <p-card styleClass="h-full text-center">
-        <ng-template pTemplate="header">
-          <i [class]="'pi ' + card.icon + ' text-4xl text-primary mt-4'"></i>
-        </ng-template>
-        <h3 class="text-xl font-bold">{{ card.title }}</h3>
-        <p class="text-color-secondary">{{ card.description }}</p>
-        <div class="my-3">
-          <div [innerHTML]="card.detail"></div>
-          <span class="text-sm text-color-secondary">{{ card.subDetail }}</span>
-        </div>
-        <ng-template pTemplate="footer">
-          <p-button [label]="card.buttonLabel" styleClass="w-full p-button-success"></p-button>
-        </ng-template>
-      </p-card>
+<div class="contact-page">
+  <!-- Hero Section -->
+  <div class="contact-hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content animate-fade-up">
+      <span class="hero-badge">📞 Get in Touch</span>
+      <h1>We're Here to Help</h1>
+      <p>Have questions about our courses? Need guidance for your academic journey? Our education counselors are ready
+        to assist you every step of the way.</p>
     </div>
   </div>
 
-  <div class="grid justify-content-center">
-    <div class="col-12 lg:col-7">
-      <p-card>
-        <h4 class="text-2xl font-bold mb-4">Send us a Message</h4>
-        
-        <!-- Success Message -->
-        <div *ngIf="submitSuccess" class="mb-4 p-3 bg-green-100 border border-green-300 text-green-800 rounded">
-          <i class="pi pi-check-circle mr-2"></i>
-          Thank you! Your message has been sent successfully. We'll get back to you soon.
+  <!-- Contact Cards Section -->
+  <div class="contact-container">
+    <div class="support-cards">
+      <!-- Phone Card -->
+      <div class="support-card animate-fade-up delay-100">
+        <div class="card-icon phone-icon">
+          <i class="pi pi-phone"></i>
         </div>
-        
-        <!-- Error Message -->
-        <div *ngIf="submitError" class="mb-4 p-3 bg-red-100 border border-red-300 text-red-800 rounded">
-          <i class="pi pi-exclamation-triangle mr-2"></i>
-          Sorry, there was an error sending your message. Please try again.
+        <h3>Call Us</h3>
+        <p class="card-description">Speak directly with our education counselors</p>
+        <div class="contact-details">
+          <a href="tel:7358895387" class="phone-link">
+            <i class="pi pi-phone"></i>
+            <span>73588 95387</span>
+          </a>
+          <a href="tel:7358657802" class="phone-link">
+            <i class="pi pi-phone"></i>
+            <span>73586 57802</span>
+          </a>
+          <a href="tel:9080621964" class="phone-link">
+            <i class="pi pi-phone"></i>
+            <span>90806 21964</span>
+          </a>
         </div>
-        
-        <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
-          <div class="grid formgrid">
-            <div class="field col-12 md:col-6">
-              <label for="firstName" class="block">First Name *</label>
-              <input id="firstName" type="text" pInputText class="w-full" name="firstName" ngModel required>
-            </div>
-            <div class="field col-12 md:col-6">
-              <label for="lastName" class="block">Last Name *</label>
-              <input id="lastName" type="text" pInputText class="w-full" name="lastName" ngModel required>
-            </div>
-            <div class="field col-12 md:col-6">
-              <label for="email" class="block">Email *</label>
-              <input id="email" type="email" pInputText class="w-full" name="email" ngModel required email>
-            </div>
-            <div class="field col-12 md:col-6">
-              <label for="phone" class="block">Phone</label>
-              <input id="phone" type="text" pInputText class="w-full" name="phone" ngModel>
-            </div>
-            <div class="field col-12">
-              <label for="interest" class="block">I'm interested in *</label>
-              <p-select id="interest" [options]="courses" placeholder="Select a course/topic" class="w-full"
-                name="interest" ngModel required></p-select>
-            </div>
-            <div class="field col-12">
-              <label for="message" class="block">Message *</label>
-              <textarea id="message" rows="5" pTextarea class="w-full" name="message" ngModel required
-                placeholder="Tell us about your learning goals..."></textarea>
-            </div>
-            <div class="field-checkbox col-12">
-              <p-checkbox name="updates" ngModel binary="true" inputId="updates"></p-checkbox>
-              <label for="updates" class="ml-2">I'd like to receive updates about new courses and special offers</label>
-            </div>
-          </div>
-          <p-button type="submit" 
-                    [label]="isSubmitting ? 'Sending...' : 'Send Message'" 
-                    [loading]="isSubmitting"
-                    [disabled]="!contactForm.valid || isSubmitting"
-                    styleClass="mt-4 w-full p-button-success"></p-button>
-        </form>
-      </p-card>
+        <span class="availability">Mon-Sat: 9:00 AM - 8:00 PM IST</span>
+        <a href="tel:7358895387" class="card-btn phone-btn">
+          <i class="pi pi-phone"></i>
+          Call Now
+        </a>
+      </div>
+
+      <!-- Email Card -->
+      <div class="support-card animate-fade-up delay-200">
+        <div class="card-icon email-icon">
+          <i class="pi pi-envelope"></i>
+        </div>
+        <h3>Email Us</h3>
+        <p class="card-description">Get detailed responses to your queries</p>
+        <div class="contact-details">
+          <a href="mailto:rangapatashala@gmail.com" class="email-link">
+            <i class="pi pi-envelope"></i>
+            <span>rangapatashala&#64;gmail.com</span>
+          </a>
+        </div>
+        <span class="availability">Response within 24 hours</span>
+        <a href="mailto:rangapatashala@gmail.com" class="card-btn email-btn">
+          <i class="pi pi-send"></i>
+          Send Email
+        </a>
+      </div>
+
+      <!-- WhatsApp Card -->
+      <div class="support-card animate-fade-up delay-300">
+        <div class="card-icon whatsapp-icon">
+          <i class="pi pi-whatsapp"></i>
+        </div>
+        <h3>WhatsApp</h3>
+        <p class="card-description">Quick responses via WhatsApp chat</p>
+        <div class="contact-details">
+          <a href="https://wa.me/917358895387" target="_blank" class="whatsapp-link">
+            <i class="pi pi-whatsapp"></i>
+            <span>+91 73588 95387</span>
+          </a>
+        </div>
+        <span class="availability">Instant replies during working hours</span>
+        <a href="https://wa.me/917358895387" target="_blank" class="card-btn whatsapp-btn">
+          <i class="pi pi-whatsapp"></i>
+          Chat on WhatsApp
+        </a>
+      </div>
     </div>
-    <!-- <div class="col-12 lg:col-5">
-      <p-card styleClass="h-full">
-        <h4 class="text-2xl font-bold mb-4">Visit Our Office</h4>
-        <div class="mb-4">
-          <p class="font-bold">Address</p>
-          <p>123 Education Street<br>Tech City, TC 12345<br>India</p>
-        </div>
-        <div class="mb-4">
-          <p class="font-bold">Office Hours</p>
-          <div class="grid">
-            <div class="col-6">Monday - Friday</div>
-            <div class="col-6 text-right">9:00 AM - 8:00 PM IST</div>
-            <div class="col-6">Saturday</div>
-            <div class="col-6 text-right">10:00 AM - 6:00 PM IST</div>
-            <div class="col-6">Sunday</div>
-            <div class="col-6 text-right">Closed</div>
-          </div>
-        </div>
-        <div>
-          <p class="font-bold">Quick Support</p>
-          <div class="flex flex-wrap gap-3 mt-2">
-            <div class="flex align-items-center"><i class="pi pi-phone mr-2"></i> Phone Support</div>
-            <div class="flex align-items-center"><i class="pi pi-envelope mr-2"></i> Email Support</div>
-            <div class="flex align-items-center"><i class="pi pi-comment mr-2"></i> Live Chat</div>
-            <div class="flex align-items-center"><i class="pi pi-video mr-2"></i> Video Calls</div>
-          </div>
-        </div>
-      </p-card>
-    </div> -->
-  </div>
 
-  <div class="grid justify-content-center mt-6">
-    <div class="col-12 lg:col-7">
-      <!-- <p-card>
-        <h4 class="text-2xl font-bold mb-4">Frequently Asked Questions</h4>
-        <ul class="faq-list">
-          <li>
-            <p class="faq-title">Courses & Enrollment</p>
-            <ul>
-              <li>What courses do you offer?</li>
-              <li>How do I enroll in a course?</li>
-            </ul>
-          </li>
-          <li>
-            <p class="faq-title">Payment & Pricing</p>
-            <ul>
-              <li>What are the course fees?</li>
-              <li>Do you offer installment plans?</li>
-            </ul>
-          </li>
-          <li>
-            <p class="faq-title">Technical Support</p>
-            <ul>
-              <li>How do I access the course platform?</li>
-              <li>What if I have technical issues?</li>
-            </ul>
-          </li>
-        </ul>
-        <p-button label="View All FAQs" styleClass="w-full p-button-secondary"></p-button>
-      </p-card> -->
+    <!-- Contact Form Section -->
+    <div class="form-section animate-fade-up delay-500">
+      <div class="form-header">
+        <h2>Send Us a Message</h2>
+        <p>Fill out the form below and we'll get back to you within 24 hours</p>
+      </div>
 
-      <!-- <p-card class="mt-4 p-4 emergency-card">
-        <div class="flex align-items-center gap-3">
-          <i class="pi pi-exclamation-triangle text-2xl text-danger"></i>
-          <div>
-            <p class="font-bold mb-1">Need Immediate Help?</p>
-            <p class="text-color-secondary mb-2">For urgent technical issues or enrollment deadlines</p>
-            <p-button label="Emergency Contact" styleClass="w-full p-button-warning"></p-button>
+      <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" class="contact-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input pInputText id="firstName" name="firstName" ngModel required placeholder="Enter first name">
+          </div>
+          <div class="form-field">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input pInputText id="lastName" name="lastName" ngModel required placeholder="Enter last name">
+          </div>
+          <div class="form-field">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input pInputText id="email" name="email" ngModel required type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone Number</label>
+            <input pInputText id="phone" name="phone" ngModel placeholder="10-digit mobile number">
+          </div>
+          <div class="form-field full-width">
+            <label for="interest">Course of Interest</label>
+            <p-select id="interest" name="interest" [options]="courses" ngModel placeholder="Select a course"
+              styleClass="w-full"></p-select>
+          </div>
+          <div class="form-field full-width">
+            <label for="message">Your Message <span class="required">*</span></label>
+            <textarea pTextarea id="message" name="message" ngModel required rows="5"
+              placeholder="Tell us how we can help you..."></textarea>
+          </div>
+          <div class="form-field full-width checkbox-field">
+            <p-checkbox name="updates" ngModel [binary]="true" inputId="updates"></p-checkbox>
+            <label for="updates" class="checkbox-label">Keep me updated about courses and offers</label>
           </div>
         </div>
-      </p-card> -->
+
+        <!-- Success/Error Messages -->
+        <div class="message-box success-box" *ngIf="submitSuccess">
+          <i class="pi pi-check-circle"></i>
+          <span>Thank you! Your message has been sent successfully. We'll get back to you soon.</span>
+        </div>
+        <div class="message-box error-box" *ngIf="submitError">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>Oops! Something went wrong. Please try again or contact us directly.</span>
+        </div>
+
+        <button pButton type="submit" class="submit-btn" [disabled]="isSubmitting || !contactForm.valid">
+          <i class="pi" [ngClass]="isSubmitting ? 'pi-spin pi-spinner' : 'pi-send'"></i>
+          {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+        </button>
+      </form>
     </div>
   </div>
 </div>

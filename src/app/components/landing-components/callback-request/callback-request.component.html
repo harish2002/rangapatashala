@@ -1,0 +1,81 @@
+<section class="callback-section">
+    <div class="callback-container">
+        <!-- Left Side - Info -->
+        <div class="callback-info animate-fade-left">
+            <div class="rocket-icon">
+                🚀
+            </div>
+            <h2>Request a Callback</h2>
+            <p>Share your details and our student advisor will reach out to you within 24 hours.</p>
+
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="progress-text">Quick & Easy</span>
+            </div>
+
+            <!-- Features -->
+            <div class="callback-features">
+                <div class="feature">
+                    <i class="pi pi-check-circle"></i>
+                    <span>Free consultation</span>
+                </div>
+                <div class="feature">
+                    <i class="pi pi-check-circle"></i>
+                    <span>Personalized guidance</span>
+                </div>
+                <div class="feature">
+                    <i class="pi pi-check-circle"></i>
+                    <span>No obligation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="callback-form-wrapper animate-fade-right">
+            <form (ngSubmit)="onSubmit()" class="callback-form">
+                <div class="form-field">
+                    <label for="fullName">Full Name</label>
+                    <input pInputText id="fullName" [(ngModel)]="fullName" name="fullName"
+                        placeholder="Ex: Rohit Sharma" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="mobileNumber">Mobile Number</label>
+                    <input pInputText id="mobileNumber" [(ngModel)]="mobileNumber" name="mobileNumber"
+                        placeholder="Ex: 9876543210" required>
+                </div>
+
+                <div class="form-field">
+                    <label>Course Mode:</label>
+                    <div class="mode-toggle">
+                        <button type="button" class="mode-btn" [class.active]="courseMode === 'Online'"
+                            (click)="courseMode = 'Online'">
+                            <i class="pi pi-desktop"></i>
+                            Online
+                        </button>
+                        <button type="button" class="mode-btn" [class.active]="courseMode === 'Classroom'"
+                            (click)="courseMode = 'Classroom'">
+                            <i class="pi pi-users"></i>
+                            Classroom
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" *ngIf="submitSuccess">
+                    <i class="pi pi-check-circle"></i>
+                    Thank you! Our advisor will call you soon.
+                </div>
+
+                <button type="submit" class="submit-btn" [disabled]="isSubmitting || !fullName || !mobileNumber">
+                    <span *ngIf="!isSubmitting">Let's get started</span>
+                    <span *ngIf="isSubmitting"><i class="pi pi-spin pi-spinner"></i> Submitting...</span>
+                    <i class="pi pi-arrow-right" *ngIf="!isSubmitting"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

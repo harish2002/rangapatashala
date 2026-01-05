@@ -1,0 +1,129 @@
+<div class="board-details-page">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <button pButton type="button" icon="pi pi-arrow-left" label="Back to Courses" class="back-btn"
+            (click)="goBack()"></button>
+        <div class="hero-content">
+            <span class="hero-badge">🎓 Board Exams</span>
+            <h1>Board Excellence Programs</h1>
+            <p>Choose the perfect program for your board exam preparation.
+                Our expert faculty and focused curriculum ensure you achieve top scores.</p>
+        </div>
+    </div>
+
+    <!-- Class 10 Section -->
+    <div class="class-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="class-badge">Class 10</span>
+                Board Preparation Programs
+            </h2>
+            <p class="section-subtitle">Build strong foundations with our comprehensive Class 10 board preparation
+                courses</p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card" *ngFor="let course of class10Courses" [style.--card-gradient]="course.gradient">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="icon-badge">{{ course.icon }}</div>
+                    <span class="program-badge">{{ course.badge }}</span>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <h2>{{ course.name }}</h2>
+                    <p class="tagline">{{ course.tagline }}</p>
+
+                    <!-- Subjects Covered Box -->
+                    <div class="subjects-box">
+                        <h4 class="subjects-title">Subjects Covered</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag" *ngFor="let subject of course.subjectsCovered">{{ subject
+                                }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Features List -->
+                    <div class="features-section">
+                        <h3>What's Included:</h3>
+                        <ul class="features-list">
+                            <li *ngFor="let feature of course.features">
+                                <i class="pi pi-check-circle"></i>
+                                <span>{{ feature }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer">
+                    <button pButton type="button" label="ENROLL NOW" class="enroll-btn"
+                        (click)="onEnroll(course)"></button>
+                    <a href="https://wa.me/917358895387" target="_blank" class="whatsapp-link">
+                        <i class="pi pi-whatsapp"></i>
+                        <span>Chat with us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Class 12 Section -->
+    <div class="class-section class-12-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="class-badge class-12-badge">Class 12</span>
+                Board Preparation Programs
+            </h2>
+            <p class="section-subtitle">Excel in your board exams with our expert-designed Class 12 preparation courses
+            </p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card" *ngFor="let course of class12Courses" [style.--card-gradient]="course.gradient">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="icon-badge">{{ course.icon }}</div>
+                    <span class="program-badge">{{ course.badge }}</span>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <h2>{{ course.name }}</h2>
+                    <p class="tagline">{{ course.tagline }}</p>
+
+                    <!-- Subjects Covered Box -->
+                    <div class="subjects-box">
+                        <h4 class="subjects-title">Subjects Covered</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag" *ngFor="let subject of course.subjectsCovered">{{ subject
+                                }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Features List -->
+                    <div class="features-section">
+                        <h3>What's Included:</h3>
+                        <ul class="features-list">
+                            <li *ngFor="let feature of course.features">
+                                <i class="pi pi-check-circle"></i>
+                                <span>{{ feature }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer">
+                    <button pButton type="button" label="ENROLL NOW" class="enroll-btn"
+                        (click)="onEnroll(course)"></button>
+                    <a href="https://wa.me/917358895387" target="_blank" class="whatsapp-link">
+                        <i class="pi pi-whatsapp"></i>
+                        <span>Chat with us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -85,13 +85,5 @@
     <a routerLink="/admin" class="admin-link" *ngIf="authService.isAdmin()">
       <i class="pi pi-shield"></i>
     </a>
-
-    <button class="theme-toggle-btn" type="button" (click)="onThemeSwitchChange()"
-      [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
-      <span class="icon-wrapper">
-        <i class="pi" [ngClass]="themeService.isDarkMode() ? 'pi-moon' : 'pi-sun'"
-          [class.sun-active]="!themeService.isDarkMode()" [class.moon-active]="themeService.isDarkMode()"></i>
-      </span>
-    </button>
   </div>
 </header>

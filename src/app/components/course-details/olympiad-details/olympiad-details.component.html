@@ -1,0 +1,71 @@
+<div class="olympiad-details-page">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <button pButton type="button" icon="pi pi-arrow-left" label="Back to Courses" class="back-btn"
+            (click)="goBack()"></button>
+        <div class="hero-content">
+            <span class="hero-badge">🏆 Competitive Exams</span>
+            <h1>Olympiad & Scholarship Programs</h1>
+            <p>Prepare for prestigious national and international olympiads with expert guidance.
+                Build aptitude, reasoning skills, and academic excellence.</p>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <div class="courses-container">
+        <div class="section-header">
+            <h2 class="section-title">Olympiad Preparation Programs</h2>
+            <p class="section-subtitle">Excel in NTSE, NSO, IMO, IEO, KVPY and other competitive examinations with
+                structured preparation</p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card" *ngFor="let course of olympiadCourses" [style.--card-gradient]="course.gradient">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="icon-badge">{{ course.icon }}</div>
+                    <span class="program-badge">{{ course.badge }}</span>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <h2>{{ course.name }}</h2>
+                    <p class="tagline">{{ course.tagline }}</p>
+
+                    <!-- Eligibility Badge -->
+                    <div class="eligibility-badge">
+                        <i class="pi pi-users"></i>
+                        <span>{{ course.eligibility }}</span>
+                    </div>
+
+                    <!-- Features List -->
+                    <div class="features-section">
+                        <h3>What's Included:</h3>
+                        <ul class="features-list">
+                            <li *ngFor="let feature of course.features">
+                                <i class="pi pi-check-circle"></i>
+                                <span>{{ feature }}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Learning Outcome -->
+                    <div class="outcome-box">
+                        <i class="pi pi-star-fill"></i>
+                        <p>{{ course.outcome }}</p>
+                    </div>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer">
+                    <button pButton type="button" label="ENROLL NOW" class="enroll-btn"
+                        (click)="onEnroll(course)"></button>
+                    <a href="https://wa.me/917358895387" target="_blank" class="whatsapp-link">
+                        <i class="pi pi-whatsapp"></i>
+                        <span>Chat with us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

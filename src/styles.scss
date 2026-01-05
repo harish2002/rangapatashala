@@ -16,50 +16,26 @@ Rangapatashala - Global Theme Definitions
   /* Darker Lime Green for better contrast */
   --primary-color-text: #FFFFFF;
 
-  --surface-ground: #F8F9FA;
-  /* Off-White Background */
+  /* Warm White Theme */
+  --surface-ground: #FFFDF7;
+  /* Warm Cream Background */
   --surface-section: #FFFFFF;
-  /* White for cards/headers */
+  /* Pure White for cards/headers */
   --surface-card: #FFFFFF;
   --surface-overlay: #FFFFFF;
-  --surface-border: #DEE2E6;
-  --surface-hover: #E9ECEF;
+  --surface-border: #E8E4DC;
+  /* Warm Gray Border */
+  --surface-hover: #FBF8F1;
+  /* Warm Hover */
 
-  --text-color: #212529;
-  /* Near Black */
-  --text-color-secondary: #6C757D;
-  /* Gray */
+  --text-color: #2D2A26;
+  /* Warm Dark Brown/Black */
+  --text-color-secondary: #6B6560;
+  /* Warm Gray */
 
   --font-family: 'Poppins', 'Helvetica Neue', sans-serif;
   --p-menubar-color: var(--text-color) !important;
-  --p-inputtext-background: #F8F9FA;
-}
-
-/*
- * 2. Dark Theme
- * ------------------------------------------
- */
-body.dark-theme {
-  --primary-color: #A4C639;
-  /* Lime Green */
-  --primary-color-text: #1C2331;
-
-  --surface-ground: #1C2331;
-  /* Dark Blue-Gray Background */
-  --surface-section: #232d3f;
-  /* Slightly lighter for sections */
-  --surface-card: #283142;
-  /* Card background */
-  --surface-overlay: #283142;
-  --surface-border: #3d4a5c;
-  --surface-hover: #334155;
-
-  --text-color: #F5F5F5;
-  /* Off-White */
-  --text-color-secondary: rgba(245, 245, 245, 0.7);
-  --p-menubar-color: var(--text-color) !important;
-  --p-inputtext-background: #1e2a3a;
-  /* Darker input background */
+  --p-inputtext-background: #FFFDF7;
 }
 
 /*
@@ -400,13 +376,8 @@ main.admin-route {
 
 /* Glassmorphism Card */
 .glass-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-}
-
-body:not(.dark-theme) .glass-card {
-  background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
 }

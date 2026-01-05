@@ -1,18 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { CourseCardComponent } from './course-card/course-card.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { Router } from '@angular/router';
-import { CoursesService, Course } from '../../services/courses.service';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { SelectButtonModule } from 'primeng/selectbutton';
 
-interface CourseSection {
-  label: string;
-  title: string;
-  priceHint: string;
-  courses: any[];
+interface ProgramCard {
+  id: number;
+  name: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  gradient: string;
+  icon: string;
+  originalPrice: number;
+  discountedPrice: number;
+  discount: number;
+  features: string[];
+  badge: string;
+  route: string;
 }
 
 @Component({
@@ -20,116 +25,112 @@ interface CourseSection {
   templateUrl: './courses.html',
   styleUrls: ['./courses.scss'],
   standalone: true,
-  imports: [CourseCardComponent, CommonModule, FormsModule, ButtonModule, ProgressSpinnerModule, SelectButtonModule],
+  imports: [CommonModule, FormsModule, ButtonModule],
 })
 export class CoursesComponent implements OnInit {
-  constructor(private router: Router, private coursesService: CoursesService) {}
+  constructor(private router: Router) { }
 
-  courseSections: CourseSection[] = [];
-  loading = true;
-  error: string | null = null;
+  programCards: ProgramCard[] = [
+    {
+      id: 1,
+      name: 'Foundation Program',
+      subtitle: 'Classes 6-10',
+      description: 'Build strong fundamentals in Math, Science & English with expert guidance',
+      image: 'personal tutoring.png',
+      gradient: 'linear-gradient(135deg, #FF9A56 0%, #FFCD67 50%, #FFE066 100%)',
+      icon: '📚',
+      originalPrice: 15999,
+      discountedPrice: 8999,
+      discount: 44,
+      features: ['Live Classes', 'Study Material', 'Weekly Tests'],
+      badge: 'POPULAR',
+      route: '/courses/foundation'
+    },
+    {
+      id: 2,
+      name: 'NEET',
+      subtitle: 'Medical Entrance',
+      description: 'Comprehensive NEET preparation with top faculty and result-oriented approach',
+      image: 'neet.png',
+      gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 50%, #6EE7B7 100%)',
+      icon: '🏥',
+      originalPrice: 24999,
+      discountedPrice: 14999,
+      discount: 40,
+      features: ['Expert Faculty', 'Test Series', 'Doubt Sessions'],
+      badge: 'BESTSELLER',
+      route: '/courses/neet'
+    },
+    {
+      id: 3,
+      name: 'JEE',
+      subtitle: 'Engineering Entrance',
+      description: 'Master JEE Main & Advanced with structured curriculum and practice',
+      image: 'jee.png',
+      gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 50%, #93C5FD 100%)',
+      icon: '⚡',
+      originalPrice: 24999,
+      discountedPrice: 14999,
+      discount: 40,
+      features: ['PCM Coverage', 'Mock Tests', 'Problem Solving'],
+      badge: 'TRENDING',
+      route: '/courses/jee'
+    },
+    {
+      id: 4,
+      name: 'Board Excellence',
+      subtitle: '10th & 12th Boards',
+      description: 'Excel in board exams with focused preparation and revision strategies',
+      image: 'board exam.png',
+      gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #D946EF 100%)',
+      icon: '🎓',
+      originalPrice: 12999,
+      discountedPrice: 6999,
+      discount: 46,
+      features: ['Board Pattern', 'Revision Notes', 'Sample Papers'],
+      badge: 'NEW',
+      route: '/courses/board'
+    },
+    {
+      id: 5,
+      name: 'Olympiads',
+      subtitle: 'NTSE & Olympiad Prep',
+      description: 'Prepare for competitive exams like NTSE, NSO, IMO & more',
+      image: 'Gemini_Generated_Image_bekagybekagybeka.png',
+      gradient: 'linear-gradient(135deg, #EF4444 0%, #F97316 50%, #FBBF24 100%)',
+      icon: '🏆',
+      originalPrice: 9999,
+      discountedPrice: 5499,
+      discount: 45,
+      features: ['Aptitude Training', 'Previous Papers', 'Shortcuts'],
+      badge: 'LIMITED',
+      route: '/courses/olympiads'
+    },
+    {
+      id: 6,
+      name: 'Hindi & English Foundation',
+      subtitle: 'Language Skills',
+      description: 'Master language skills with grammar, comprehension & writing expertise',
+      image: 'hindi and english (1).png',
+      gradient: 'linear-gradient(135deg, #06B6D4 0%, #0EA5E9 50%, #3B82F6 100%)',
+      icon: '📝',
+      originalPrice: 7999,
+      discountedPrice: 3999,
+      discount: 50,
+      features: ['Grammar', 'Speaking Skills', 'Writing Practice'],
+      badge: 'SPECIAL',
+      route: '/courses/languages'
+    }
+  ];
 
-  ngOnInit() {
-    this.loadCourses();
+  ngOnInit() { }
+
+  onExplore(program: ProgramCard) {
+    this.router.navigate([program.route]);
   }
 
-  loadCourses() {
-    this.loading = true;
-    this.error = null;
-
-    this.coursesService.getAllCourses().subscribe({
-      next: (apiCourses: Course[]) => {
-        const transformedCourses = this.transformCourses(apiCourses);
-        this.courseSections = this.groupCoursesIntoSections(transformedCourses);
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error('Error loading courses:', error);
-        this.error = 'Failed to load courses. Please try again later.';
-        this.loading = false;
-        this.courseSections = [];
-      }
-    });
-  }
-
-  private transformCourses(apiCourses: Course[]): any[] {
-    return apiCourses.map(course => ({
-      id: course.id || course._id,
-      title: course.name,
-      description: course.description,
-      rating: course.ratings,
-      duration: course.duration,
-      students: `${course.no_of_enrolled || course.noOfEnrolled || 0}+ students`,
-      price: course.cost,
-      image: course.imageUrl,
-      tags: this.generateTags(course),
-      features: course.features || [],
-      teacher: course.teacher,
-      batchSize: course.batch_size || course.batchSize,
-      noOfEnrolled: course.no_of_enrolled || course.noOfEnrolled
-    }));
-  }
-
-  private generateTags(course: Course): string[] {
-    const tags: string[] = [];
-    const courseName = course.name.toLowerCase();
-
-    if (courseName.includes('neet') || courseName.includes('jee')) {
-      tags.push('Competitive');
-    }
-    if (courseName.includes('school') || courseName.includes('class')) {
-      tags.push('School');
-    }
-    if (courseName.includes('personal') || courseName.includes('tutoring')) {
-      tags.push('1-on-1');
-    }
-    if (courseName.includes('micro') || courseName.includes('batch')) {
-      tags.push('Batch');
-    }
-
-    return tags;
-  }
-
-  private groupCoursesIntoSections(courses: any[]): CourseSection[] {
-    const schoolCourses = courses.filter(c => 
-      c.title.toLowerCase().includes('school') || 
-      (!c.title.toLowerCase().includes('neet') && !c.title.toLowerCase().includes('jee'))
-    );
-    
-    const competitiveCourses = courses.filter(c => 
-      c.title.toLowerCase().includes('neet') || 
-      c.title.toLowerCase().includes('jee')
-    );
-
-    const sections: CourseSection[] = [];
-
-    if (schoolCourses.length > 0) {
-      sections.push({
-        label: 'School Programs',
-        title: 'Classes 6 to 12',
-        priceHint: 'Starting from ₹800/hour',
-        courses: schoolCourses
-      });
-    }
-
-    if (competitiveCourses.length > 0) {
-      sections.push({
-        label: 'Competitive Exam Programs',
-        title: 'NEET & JEE Preparation',
-        priceHint: 'Starting from ₹1000/hour',
-        courses: competitiveCourses
-      });
-    }
-
-    return sections;
-  }
-
-  onDemo(course: any) {
-    this.router.navigate(['/demo-session'], { queryParams: { flow: 'demo', course: course.title } });
-  }
-
-  onEnroll(course: any) {
-    this.router.navigate(['/demo-session'], { queryParams: { flow: 'enroll', course: course.title } });
+  onEnroll(program: ProgramCard) {
+    this.router.navigate(['/demo-session'], { queryParams: { flow: 'enroll', course: program.name } });
   }
 
   bookDemo() {

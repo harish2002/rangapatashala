@@ -27,6 +27,14 @@ export interface FormSubmissionPayload {
     courseDuration?: string;
     batchPreference?: string;
     previousLearning?: string;
+    // New fields
+    whatsappNumber?: string;
+    schoolName?: string;
+    bloodGroup?: string;
+    address?: string;
+    studentAadhar?: string;
+    parentAadhar?: string;
+    courseDetails?: any;
   };
   schedulePreferences?: {
     preferredDays?: string[];
@@ -61,7 +69,7 @@ export interface FormSubmissionResponse {
   providedIn: 'root'
 })
 export class FormService {
-  constructor(private emailService: EmailService) {}
+  constructor(private emailService: EmailService) { }
 
   submitForm(payload: FormSubmissionPayload): Observable<FormSubmissionResponse> {
     return from(
@@ -85,10 +93,10 @@ export class FormService {
         if (error) {
           throw new Error(error.message);
         }
-        
+
         // Send email notification
         const formResponse = this.mapSupabaseResponseToFormResponse(data);
-        
+
         return this.emailService.sendCourseRegistrationNotification(payload).pipe(
           map((emailResult) => {
             console.log('Email notification sent:', emailResult);
@@ -158,13 +166,13 @@ export class FormService {
 
   private handleError(error: any) {
     let errorMessage = 'An unknown error occurred';
-    
+
     if (error?.message) {
       errorMessage = error.message;
     } else if (typeof error === 'string') {
       errorMessage = error;
     }
-    
+
     console.error('Form Service Error:', error);
     return throwError(() => ({ error: { message: errorMessage } }));
   }

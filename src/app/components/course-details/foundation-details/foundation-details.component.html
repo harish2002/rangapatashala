@@ -1,0 +1,56 @@
+<div class="foundation-details-page">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <button pButton type="button" icon="pi pi-arrow-left" label="Back to Courses" class="back-btn"
+            (click)="goBack()"></button>
+        <div class="hero-content">
+            <span class="hero-badge">📚 Classes 6-9</span>
+            <h1>Foundation Programs</h1>
+            <p>Build strong fundamentals in Math, Science & English with expert guidance.
+                Our foundation programs are designed to create confident learners ready for any challenge.</p>
+        </div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="courses-container">
+        <div class="courses-grid">
+            <div class="course-card" *ngFor="let course of foundationCourses" [style.--card-gradient]="course.gradient">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="icon-badge">{{ course.icon }}</div>
+                    <span class="program-badge">{{ course.badge }}</span>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <h2>{{ course.name }}</h2>
+                    <p class="tagline">{{ course.tagline }}</p>
+
+                    <!-- Features List -->
+                    <div class="features-section">
+                        <h3>What's Included:</h3>
+                        <ul class="features-list">
+                            <li *ngFor="let feature of course.features">
+                                <i class="pi pi-check-circle"></i>
+                                <span>{{ feature }}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- CTA Text -->
+                    <p class="cta-text">{{ course.cta }}</p>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer">
+                    <button pButton type="button" label="ENROLL NOW" class="enroll-btn"
+                        (click)="onEnroll(course)"></button>
+                    <a href="https://wa.me/917358895387" target="_blank" class="whatsapp-link">
+                        <i class="pi pi-whatsapp"></i>
+                        <span>Chat with us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
